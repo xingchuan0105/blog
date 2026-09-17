@@ -67,4 +67,4 @@
 
 | 日期 | 标题 | 路径 | 状态 |
 |---|---|---|---|
-| 2026-09-17 | AI 帮我驯服了最难驯的软件：输入法、护城河与「另一种 AGI」 | `drafts/ai-custom-ime-another-agi/` | draft |
+| 2026-09-17 | 反向铸模：从私造词库，到提前抵达的“第二种 AGI” | `drafts/ai-custom-ime-another-agi/` | draft |

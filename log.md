@@ -2,6 +2,10 @@
 
 格式：`## [YYYY-MM-DD] <op> | <对象>` —— op ∈ `ingest / publish / revise / lint / restructure`。倒序追加。
 
+## [2026-09-17] revise | drafts/ai-custom-ime-another-agi
+
+改写润色：重构为主标题《反向铸模：从私造词库，到提前抵达的“第二种 AGI”》；子标题改用故事性强、隐喻鲜明的小节名；正文通篇剃除状语与情态虚词，行文改为动词与名词主导的硬朗句式。
+
 ## [2026-09-17] ingest | drafts/ai-custom-ime-another-agi
 
 新稿起草：小狼毫输入法 + AI 自定义词库 → 延伸「免费软件护城河消失」「另一种 AGI」。证据入 `evidence/`：`~/bin/rime-en/` 两层管线脚本、Rime 配置（2026-07-29 时间戳）、en_custom 词库样例（1818 词）、研究工作轨迹说明。待作者终审。
