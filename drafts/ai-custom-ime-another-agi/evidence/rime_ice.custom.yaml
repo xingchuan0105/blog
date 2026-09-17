@@ -1,0 +1,6 @@
+# 雾凇拼音自定义补丁
+# 文档: https://github.com/iDvel/rime-ice
+patch:
+  # L2 在线学习：英文上屏记录器（被动监听 commit，不消费按键，不影响输入）
+  engine/processors/@after last:
+    - lua_processor@*en_learn
