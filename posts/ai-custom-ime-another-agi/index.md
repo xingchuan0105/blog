@@ -6,7 +6,7 @@ status: published
 tags: [观点]
 channels:
   ghost: "https://blog.contextlm.top/ai-custom-ime-another-agi/"
-  wechat: pending（待 IP 白名单后推送草稿箱）
+  wechat: true（已进草稿箱，draft_id 见 wechat-result.json）
 ---
 
 # 重新调好小狼毫那天，我想到了“另一种 AGI”

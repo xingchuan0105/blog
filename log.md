@@ -2,6 +2,10 @@
 
 格式：`## [YYYY-MM-DD] <op> | <对象>` —— op ∈ `ingest / publish / revise / lint / restructure`。倒序追加。
 
+## [2026-09-17] publish | ai-custom-ime-another-agi · 公众号
+
+本机 IP（115.205.74.161）白名单未生效，改走 **VPS 固定出口**推送成功：draft 已进公众号草稿箱（回执 `wechat-result.json`，群发需后台人工点）。已把 VPS 出口推送写进 `docs/publishing.md` 作为 40164 的首选解法。
+
 ## [2026-09-17] publish | ai-custom-ime-another-agi
 
 定稿《重新调好小狼毫那天，我想到了“另一种 AGI”》，`drafts/` → `posts/`。Ghost 已上线：`https://blog.contextlm.top/ai-custom-ime-another-agi/`（HTTP 200，封面 `00-cover-16x9.jpg` 已传 CDN）。公众号：`wechat.html` 已导出；`--push` 被 40164 拦截（出口 IP 115.205.74.161 不在白名单），待加白后重跑 `wechat-publish.py --push --thumb-id/cover images/00-cover-2x1.jpg`。**注：** 给 `context-osv6/scripts/article_html.py` 的 `parse_blocks` 补了 frontmatter 剥离（本仓手稿均带 YAML 头）。

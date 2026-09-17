@@ -52,7 +52,24 @@ python3 scripts/wechat-publish.py \
 
 - 仅导出不推送：把 `--push` 换成 `--export out.html`（产出可直接粘贴进公众号编辑器的内联样式 HTML，本仓 `posts/*/wechat.html` 即此物）。
 - `--update-draft <media_id>` 原地更新已有草稿；`--thumb-id` 复用已传封面。
-- **IP 白名单**：`errcode 40164` = 当前出口 IP 不在公众号后台白名单，需去 mp.weixin.qq.com → 设置与开发 → 基本配置 加白。
+- **IP 白名单**：`errcode 40164` = 当前出口 IP 不在公众号后台白名单。**本机 IP 容易变，VPS IP 固定且已加白——优先走 VPS 出口推送**：
+  ```bash
+  # 在本仓所在 WSL 执行；凭据经环境变量注入，不落 VPS 磁盘
+  cd /home/chuan/context-osv6 && set -a && source avrag-rs/.env && set +a
+  S="$VPS_MAIN_USER@$VPS_MAIN_HOST"
+  sshpass -p "$VPS_MAIN_PASSWORD" ssh -o StrictHostKeyChecking=no "$S" "mkdir -p /tmp/wpub"
+  sshpass -p "$VPS_MAIN_PASSWORD" scp -o StrictHostKeyChecking=no \
+    scripts/wechat-publish.py scripts/article_html.py \
+    /home/chuan/blog/posts/<slug>/index.md \
+    /home/chuan/blog/posts/<slug>/images/00-cover-2x1.jpg "$S:/tmp/wpub/"
+  sshpass -p "$VPS_MAIN_PASSWORD" ssh "$S" \
+    "cd /tmp/wpub && WECHAT_APP_ID='$WECHAT_APP_ID' WECHAT_APP_SECRET='$WECHAT_APP_SECRET' \
+     python3 wechat-publish.py --input index.md --title '<标题>' --digest '<摘要>' \
+     --cover 00-cover-2x1.jpg --push --result wechat-result.json && cat wechat-result.json"
+  # 回存回执
+  sshpass -p "$VPS_MAIN_PASSWORD" scp "$S:/tmp/wpub/wechat-result.json" \
+    /home/chuan/blog/posts/<slug>/wechat-result.json
+  ```
 - 推送只进**草稿箱**；群发/发布在公众号后台由人操作。
 
 ## VPS 事实
