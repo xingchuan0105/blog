@@ -2,6 +2,10 @@
 
 格式：`## [YYYY-MM-DD] <op> | <对象>` —— op ∈ `ingest / publish / revise / lint / restructure`。倒序追加。
 
+## [2026-09-17] lint | ai-custom-ime-another-agi + docs/typography.md
+
+按排版最佳实践过稿：三层管线段落改编号列表；全文零空格/标点违规。Ghost 已重发更新，公众号草稿 `--update-draft` 原地更新（同 draft_id）。**沉淀**：`docs/typography.md`（盘古之白、全角标点、弯引号、结构约定、frontmatter 接口、定稿自检清单），接入 writing-standards 与 AGENTS 路由。
+
 ## [2026-09-17] publish | ai-custom-ime-another-agi · 公众号
 
 本机 IP（115.205.74.161）白名单未生效，改走 **VPS 固定出口**推送成功：draft 已进公众号草稿箱（回执 `wechat-result.json`，群发需后台人工点）。已把 VPS 出口推送写进 `docs/publishing.md` 作为 40164 的首选解法。

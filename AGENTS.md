@@ -16,6 +16,7 @@
 |---|---|
 | 发布/更新文章到 Ghost 或公众号 | [docs/publishing.md](docs/publishing.md) |
 | 写营销文、选题、口径、渠道切片 | [docs/writing-standards.md](docs/writing-standards.md) |
+| 定稿前排版自检 | [docs/typography.md](docs/typography.md) |
 | 入库新文章、整理素材、维护索引 | [docs/repo-conventions.md](docs/repo-conventions.md) |
 | 查某篇文章的状态/链接/标签 | [index.md](index.md) |
 

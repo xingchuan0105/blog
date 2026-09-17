@@ -10,6 +10,7 @@
 - Ghost 标签只有三个：`观点` / `合集` / `分享`，发布时按此归类。
 - 封面惯例：16:9 主图（Ghost feature image）+ 2:1 裁切（公众号封面）；图多为 AI 生成（grok/Gemini/Codex 出图），入库放 `posts/<slug>/images/`。
 - 体例（近 5 篇定型）：`# 主标题：副标题` → 开头 1–2 段 `>` 引语式破题 → 小节制（##）推进 → 结尾回扣。长文 5k–15k 字。
+- **排版规范**：手稿字距/标点/结构/frontmatter 细则见 [typography.md](typography.md)，定稿前过一遍自检清单。
 
 ## B. ContextLM 营销文（产品转化线）
 
