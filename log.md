@@ -2,6 +2,10 @@
 
 格式：`## [YYYY-MM-DD] <op> | <对象>` —— op ∈ `ingest / publish / revise / lint / restructure`。倒序追加。
 
+## [2026-09-17] publish | ai-custom-ime-another-agi
+
+定稿《重新调好小狼毫那天，我想到了“另一种 AGI”》，`drafts/` → `posts/`。Ghost 已上线：`https://blog.contextlm.top/ai-custom-ime-another-agi/`（HTTP 200，封面 `00-cover-16x9.jpg` 已传 CDN）。公众号：`wechat.html` 已导出；`--push` 被 40164 拦截（出口 IP 115.205.74.161 不在白名单），待加白后重跑 `wechat-publish.py --push --thumb-id/cover images/00-cover-2x1.jpg`。**注：** 给 `context-osv6/scripts/article_html.py` 的 `parse_blocks` 补了 frontmatter 剥离（本仓手稿均带 YAML 头）。
+
 ## [2026-09-17] revise | drafts/ai-custom-ime-another-agi
 
 改写润色：重构为主标题《反向铸模：从私造词库，到提前抵达的“第二种 AGI”》；子标题改用故事性强、隐喻鲜明的小节名；正文通篇剃除状语与情态虚词，行文改为动词与名词主导的硬朗句式。

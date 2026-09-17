@@ -46,6 +46,7 @@
 | 2026-09-04 | 从 Claude Fable 5.1 的提示词变化，聊聊专业知识工作究竟需要怎样的“记忆” | `posts/cong-claude-fable-5-1-kan-agent-ji-yi/` |  | ✓ |
 | 2026-09-08 | 作弊是衡量智力的唯一标准 | `posts/cheating-intelligence-and-evaluation/` |  | ✓ |
 | 2026-09-13 | 后就业时代：当 AI 让蛋糕变大，中国人究竟能分到多少？ | `posts/hou-jiu-ye-shi-dai/` |  | ✓ |
+| 2026-09-17 | 重新调好小狼毫那天，我想到了“另一种 AGI” | `posts/ai-custom-ime-another-agi/` | 观点 | ⏳ 草稿箱待推（IP 白名单） |
 
 ## 仅公众号（Ghost 已下架的推广文，存档）
 
@@ -67,4 +68,3 @@
 
 | 日期 | 标题 | 路径 | 状态 |
 |---|---|---|---|
-| 2026-09-17 | 反向铸模：从私造词库，到提前抵达的“第二种 AGI” | `drafts/ai-custom-ime-another-agi/` | draft |
