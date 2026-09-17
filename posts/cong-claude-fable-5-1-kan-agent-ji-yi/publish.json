@@ -1,0 +1,9 @@
+{
+  "input": "/home/chuan/blog/posts/cong-claude-fable-5-1-kan-agent-ji-yi/index.md",
+  "title": "从 Claude Fable 5.1 的提示词变化，聊聊专业知识工作究竟需要怎样的“记忆”",
+  "slug": "cong-claude-fable-5-1-kan-agent-ji-yi",
+  "author": "邢川",
+  "excerpt": "这两天 Anthropic 最新版本 Claude Fable 5.1 内置提示词被逆向提取，其中新增篇幅最大的是持久化文件系统记忆。本文深入剖析：为什么专业知识工作的核心是“指代消解”？为什么全量记忆反而污染上下文？ContextOS 如何通过 Workspace-Session 架构与轻量自治记忆，在多轮消解评测中交出 100% 满分成绩单。",
+  "cover": "/home/chuan/blog/posts/cong-claude-fable-5-1-kan-agent-ji-yi/images/grok-memory-cube-25c90a86.jpg",
+  "blog_url": "https://blog.contextlm.top/cong-claude-fable-5-1-kan-agent-ji-yi/"
+}

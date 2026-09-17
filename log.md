@@ -1,0 +1,12 @@
+# 操作日志
+
+格式：`## [YYYY-MM-DD] <op> | <对象>` —— op ∈ `ingest / publish / revise / lint / restructure`。倒序追加。
+
+## [2026-09-17] restructure | 建仓
+
+建立写作主仓 `~/blog`：归集本机（WSL + Windows）全部个人文章 47 篇。
+
+- `posts/` 40 篇 Ghost 已发布（blog.contextlm.top）+ 7 篇仅公众号（智遥咨询推广，已下架存档）。
+- 来源：`/home/chuan/articles/`（35 篇公号迁移稿 + 7 推广文）、`context-osv6/docs/{articles,posts}/`（近 4 篇 + 发布产物）、`contextlm-marketing/content/drafts/`（retrieval/deepseek 母稿与过程稿）、`E:\OneDrive\桌面`（封面图、0821 过程稿）、Typora 图床（插图）。
+- 手稿统一 `posts/<slug>/index.md`，图片本地化至 `images/`，frontmatter 补 slug/status/tags/channels；每篇生成 `publish.json`。
+- 发布链路固化：`docs/publishing.md`（Ghost 直发脚本 / Admin API draft / 公众号草稿箱）；写作要求索引 `docs/writing-standards.md`；管理规范 `docs/repo-conventions.md`。
