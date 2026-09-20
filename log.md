@@ -2,6 +2,10 @@
 
 格式：`## [YYYY-MM-DD] <op> | <对象>` —— op ∈ `ingest / publish / revise / lint / restructure`。倒序追加。
 
+## [2026-09-20] ingest | drafts/jev-model-practice-summary.md
+
+新稿入库：以开发者实践日志形式总结 Jev 判定模型及本地变体的实测结果。分析大文档库多约束检索中语义饱和与条件稀释的失效机理，提供十万篇维基语料下的重排序实测数据（@100 从 23.6% 提至 33.4%）及智能体端到端解题验证；客观指出 Jev 依赖供给与关系方向误判等局限，以及本地小模型（Laya 421M、Qwen3.5-4B LoRA）在窗口截断和判别能力上的现实差距。已严格按 `docs/typography.md` 完成盘古之白与全角标点自检。
+
 ## [2026-09-17] lint | ai-custom-ime-another-agi + docs/typography.md
 
 按排版最佳实践过稿：三层管线段落改编号列表；全文零空格/标点违规。Ghost 已重发更新，公众号草稿 `--update-draft` 原地更新（同 draft_id）。**沉淀**：`docs/typography.md`（盘古之白、全角标点、弯引号、结构约定、frontmatter 接口、定稿自检清单），接入 writing-standards 与 AGENTS 路由。
