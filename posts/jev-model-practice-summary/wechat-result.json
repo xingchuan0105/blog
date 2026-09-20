@@ -1,0 +1,9 @@
+{
+  "thumb_id": "49CyWFs2Stg5aEnR2L6LklyKxErJZh9sj9s-QVhzwZYYgVtSW_IEmJHM9WcJduuY",
+  "draft_id": "49CyWFs2Stg5aEnR2L6LkugvgpXuABWzNbZrrB3fYH08C4P4pluDOjBKr6rlhq2_",
+  "title": "被营销号吹爆的 JEV 模型，我的实践总结",
+  "author": "邢川",
+  "digest": "当判定式大模型被自媒体包装成检索革命时，我用十万篇维基文档做了一整套实测：Jev 作为证据判定器重排序，前 100 名证据命中率从 23.6% 提升到 33.4%，并让迭代 40 余版未成的检索智能体首次完整解出多约束难题。",
+  "content_source_url": "",
+  "state": "draft"
+}

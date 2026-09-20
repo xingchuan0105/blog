@@ -2,6 +2,10 @@
 
 格式：`## [YYYY-MM-DD] <op> | <对象>` —— op ∈ `ingest / publish / revise / lint / restructure`。倒序追加。
 
+## [2026-09-20] publish | jev-model-practice-summary
+
+定稿《被营销号吹爆的 JEV 模型，我的实践总结》，`drafts/` → `posts/`。Gemini 生图入库裁双封面（16:9 Ghost / 2.35:1 公众号）。Ghost 已上线：`https://blog.contextlm.top/jev-model-practice-summary/`（HTTP 200，封面已传 CDN）。公众号经 VPS 出口推送成功，草稿箱 media_id 见 `wechat-result.json`，群发待人工点。
+
 ## [2026-09-20] ingest | drafts/jev-model-practice-summary.md
 
 新稿入库：以开发者实践日志形式总结 Jev 判定模型及本地变体的实测结果。分析大文档库多约束检索中语义饱和与条件稀释的失效机理，提供十万篇维基语料下的重排序实测数据（@100 从 23.6% 提至 33.4%）及智能体端到端解题验证；客观指出 Jev 依赖供给与关系方向误判等局限，以及本地小模型（Laya 421M、Qwen3.5-4B LoRA）在窗口截断和判别能力上的现实差距。已严格按 `docs/typography.md` 完成盘古之白与全角标点自检。

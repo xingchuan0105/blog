@@ -3,11 +3,11 @@ title: "被营销号吹爆的 JEV 模型，我的实践总结"
 slug: jev-model-practice-summary
 date: 2026-09-20
 author: 邢川
-status: draft
+status: published
 tags: [技术, 观点]
 channels:
-  ghost: ""
-  wechat: pending
+  ghost: "https://blog.contextlm.top/jev-model-practice-summary/"
+  wechat: pending（推送回执见 wechat-result.json）
 ---
 
 # 被营销号吹爆的 JEV 模型，我的实践总结
