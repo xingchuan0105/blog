@@ -4,7 +4,7 @@
 
 ## [2026-09-22] publish | language-is-intelligence
 
-定稿《如何让 LLM 讲人话？从驱逐副词谈起，以及为什么语言就是智能》，`drafts/` → `posts/`。Ghost 已正式发布上线：`https://blog.contextlm.top/language-is-intelligence/`（HTTP 200，双封面已就绪并同步 CDN）。公众号经 VPS 固定出口推送到草稿箱成功，media_id 见 `wechat-result.json`，阅读原文指向 Ghost 博客主站，群发待人工点击。
+定稿《如何让 LLM 讲人话？从驱逐副词谈起，以及为什么语言就是智能》，`drafts/` → `posts/`。替换 Gemini 生成的专属概念主图（16:9 Ghost / 2:1 公众号，原图归档 `00-cover-source.jpg`）。Ghost 已正式发布上线：`https://blog.contextlm.top/language-is-intelligence/`（HTTP 200，主图已同步 CDN）。公众号经 VPS 固定出口原地更新草稿箱成功（同 draft_id，新封面 thumb_id 已写回 `wechat-result.json`），阅读原文指向 Ghost 博客主站，群发待人工点击。
 
 ## [2026-09-20] publish | jev-model-practice-summary
 
