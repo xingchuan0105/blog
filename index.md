@@ -48,6 +48,7 @@
 | 2026-09-13 | 后就业时代：当 AI 让蛋糕变大，中国人究竟能分到多少？ | `posts/hou-jiu-ye-shi-dai/` |  | ✓ |
 | 2026-09-17 | 重新调好小狼毫那天，我想到了“另一种 AGI” | `posts/ai-custom-ime-another-agi/` | 观点 | ✓ |
 | 2026-09-20 | 被营销号吹爆的 JEV 模型，我的实践总结 | `posts/jev-model-practice-summary/` | 技术, 观点 | ✓ |
+| 2026-09-22 | 如何让 LLM 讲人话？从驱逐副词谈起，以及为什么语言就是智能 | `posts/language-is-intelligence/` | 观点 | ✓ |
 
 ## 仅公众号（Ghost 已下架的推广文，存档）
 

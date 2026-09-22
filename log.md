@@ -2,6 +2,10 @@
 
 格式：`## [YYYY-MM-DD] <op> | <对象>` —— op ∈ `ingest / publish / revise / lint / restructure`。倒序追加。
 
+## [2026-09-22] publish | language-is-intelligence
+
+定稿《如何让 LLM 讲人话？从驱逐副词谈起，以及为什么语言就是智能》，`drafts/` → `posts/`。Ghost 已正式发布上线：`https://blog.contextlm.top/language-is-intelligence/`（HTTP 200，双封面已就绪并同步 CDN）。公众号经 VPS 固定出口推送到草稿箱成功，media_id 见 `wechat-result.json`，阅读原文指向 Ghost 博客主站，群发待人工点击。
+
 ## [2026-09-20] publish | jev-model-practice-summary
 
 定稿《被营销号吹爆的 JEV 模型，我的实践总结》，`drafts/` → `posts/`。Gemini 生图入库裁双封面（16:9 Ghost / 2.35:1 公众号）。Ghost 已上线：`https://blog.contextlm.top/jev-model-practice-summary/`（HTTP 200，封面已传 CDN）。公众号经 VPS 出口推送成功，草稿箱 media_id 见 `wechat-result.json`，群发待人工点。
