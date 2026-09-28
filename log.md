@@ -71,3 +71,11 @@
 - 44 个已入库目录走 `git mv`，7 个未入库目录（the-pacified、zhiyao-*、yi-*、yu-zhi、zhe-xue 等）走普通移动
 - 同步更新：`index.md`、`zhihu-index.md` 路径列；各篇 `publish.json` 内绝对路径（input/cover/wechat_cover）；`AGENTS.md` 与 `docs/` 三份手册的目录约定
 - Git slug 不变，线上 URL 不受影响
+
+## [2026-09-25] zhihu-export 修正 | docx 路线
+
+知乎编辑器不收 HTML 源码。每条 `posts/<slug>/` 下新增 `zhihu.docx`（pandoc 由 index.md 转换，图片内嵌为本地媒体）：
+
+- 51 篇全部转换成功，无失败
+- 分发路径改为：创作中心 → 写文章 → 文档导入（docx），原 `zhihu.html` 保留为富文本粘贴备选
+- `zhihu-index.md` 使用说明已更新
