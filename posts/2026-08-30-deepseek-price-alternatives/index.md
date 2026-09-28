@@ -4,6 +4,7 @@ status: "published"
 channels:
   ghost: "https://blog.contextlm.top/deepseek-price-alternatives/"
   wechat: true
+date: 2026-08-30
 ---
 
 # “梁圣”秒变“梁乞钞”，DeepSeek 大幅涨价之际，还有哪些廉价 API 接入点？

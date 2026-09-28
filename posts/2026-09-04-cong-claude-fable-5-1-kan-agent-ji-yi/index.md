@@ -4,6 +4,7 @@ status: "published"
 channels:
   ghost: "https://blog.contextlm.top/cong-claude-fable-5-1-kan-agent-ji-yi/"
   wechat: true
+date: 2026-09-04
 ---
 
 # 从 Claude Fable 5.1 的提示词变化，聊聊专业知识工作究竟需要怎样的“记忆”

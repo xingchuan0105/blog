@@ -4,6 +4,7 @@ status: "published"
 channels:
   ghost: "https://blog.contextlm.top/hou-jiu-ye-shi-dai/"
   wechat: true
+date: 2026-09-13
 ---
 
 # 后就业时代：当 AI 让蛋糕变大，中国人究竟能分到多少？

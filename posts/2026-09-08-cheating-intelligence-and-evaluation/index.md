@@ -4,6 +4,7 @@ status: "published"
 channels:
   ghost: "https://blog.contextlm.top/cheating-intelligence-and-evaluation/"
   wechat: true
+date: 2026-09-08
 ---
 
 # 作弊是衡量智力的唯一标准

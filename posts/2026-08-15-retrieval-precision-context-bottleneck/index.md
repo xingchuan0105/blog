@@ -4,6 +4,7 @@ status: "published"
 channels:
   ghost: "https://blog.contextlm.top/retrieval-precision-context-bottleneck/"
   wechat: true
+date: 2026-08-15
 ---
 
 # 检索精度从哪来——把 RAG 理解为一种突破上下文瓶颈的技术
