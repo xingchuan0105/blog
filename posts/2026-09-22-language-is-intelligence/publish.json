@@ -1,0 +1,10 @@
+{
+  "input": "/home/chuan/blog/posts/2026-09-22-language-is-intelligence/index.md",
+  "title": "如何让 LLM 讲人话？从驱逐副词谈起，以及为什么语言就是智能",
+  "slug": "language-is-intelligence",
+  "author": "邢川",
+  "excerpt": "斯蒂芬·金说通往地狱之路是由副词铺就的。为什么限制大模型使用副词和状语会让它立刻说人话？从算法避险到思维诞生，聊聊为什么语言从来不是思维的外壳，语言本身就是智能本体。",
+  "cover": "/home/chuan/blog/posts/2026-09-22-language-is-intelligence/images/00-cover-16x9.jpg",
+  "blog_url": "https://blog.contextlm.top/language-is-intelligence/",
+  "wechat_cover": "/home/chuan/blog/posts/2026-09-22-language-is-intelligence/images/00-cover-2x1.jpg"
+}

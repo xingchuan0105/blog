@@ -2,6 +2,18 @@
 
 格式：`## [YYYY-MM-DD] <op> | <对象>` —— op ∈ `ingest / publish / revise / lint / restructure`。倒序追加。
 
+## [2026-09-28] publish | the-pacified
+
+定稿《先是生产者，再是消费者，最后是"被安抚者"：AI 时代人的三次退场》，`drafts/` → `posts/`（大纲与生图提示词收 `variants/`）。配图 7 张由百炼 qwen-image-3.0 生成（cover + 六节题图，`image-prompts.md` 清单），封面裁 16:9 Ghost / 2.35:1 公众号。Ghost 已正式发布：`https://blog.contextlm.top/the-pacified/`（HTTP 200）。公众号经 VPS 固定出口推送草稿箱成功，7 张正文图已传微信图床，`wechat-result.json` 已回存，群发待人工点。`index.md` 总目已更新。
+
+## [2026-09-28] revise | drafts/the-pacified/
+
+大纲 → 初稿：《先是生产者，再是消费者，最后是"被安抚者"：AI 时代人的三次退场》，正文约 7.8k 字，六节结构（Muse 钩子 / 旧物理学 / 新物理学 / 分离镜像 / 供给端象限 / 药方天花板 / 开放尾声）。"色情"轴统一改称"擦边"轴；第五节补入第六路药方（agent 信义义务+个人所有权）与 Acemoglu/FALC 反例段。蒂尔仅出现在 4a 垄断论与第四节停滞论两处，结尾按约定不含。已过 typography 自检（盘古之白、弯引号、行尾空格均净）。大纲存 `outline.md`。
+
+## [2026-09-28] ingest | drafts/the-pacified/
+
+新选题大纲入库：《先是生产者，再是消费者，最后是"被安抚者"》。论点：企业/消费者二元结构的焊点是工资，AI 与 agent 解绑人的三项功能（劳动、注意力与决策、购买力），人沿"主权消费者→钱包→被安抚对象"降格，回路在企业与 agent 间闭合；结尾开放。附色情×赌场象限图（quadrant.jpg）。蒂尔观点仅用两处（垄断论、停滞论+模仿欲望），不进结尾。
+
 ## [2026-09-22] publish | language-is-intelligence
 
 定稿《如何让 LLM 讲人话？从驱逐副词谈起，以及为什么语言就是智能》，`drafts/` → `posts/`。替换 Gemini 生成的专属概念主图（16:9 Ghost / 2:1 公众号，原图归档 `00-cover-source.jpg`）。Ghost 已正式发布上线：`https://blog.contextlm.top/language-is-intelligence/`（HTTP 200，主图已同步 CDN）。公众号经 VPS 固定出口原地更新草稿箱成功（同 draft_id，新封面 thumb_id 已写回 `wechat-result.json`），阅读原文指向 Ghost 博客主站，群发待人工点击。
@@ -42,3 +54,20 @@
 - 来源：`/home/chuan/articles/`（35 篇公号迁移稿 + 7 推广文）、`context-osv6/docs/{articles,posts}/`（近 4 篇 + 发布产物）、`contextlm-marketing/content/drafts/`（retrieval/deepseek 母稿与过程稿）、`E:\OneDrive\桌面`（封面图、0821 过程稿）、Typora 图床（插图）。
 - 手稿统一 `posts/<slug>/index.md`，图片本地化至 `images/`，frontmatter 补 slug/status/tags/channels；每篇生成 `publish.json`。
 - 发布链路固化：`docs/publishing.md`（Ghost 直发脚本 / Admin API draft / 公众号草稿箱）；写作要求索引 `docs/writing-standards.md`；管理规范 `docs/repo-conventions.md`。
+
+## [2026-09-25] zhihu-export | 全部 51 篇
+
+为知乎粘贴分发批量生成 `posts/<slug>/zhihu.html`（浏览器打开 → 全选复制 → 粘进知乎编辑器）：
+
+- 43 篇取 Ghost 线上正文（`cos-article-body`），图片已是 CDN 绝对地址，且是含清理后的最新版
+- 8 篇仅公众号的存档文用 `wechat.html` 转换；其中相对路径图片（37 张）已推送 VPS `content/images/zhihu/` 并改写为 CDN 地址（验证 200）
+- 索引清单：`zhihu-index.md`（标题 → 文件 → 来源）
+- 脚本：`/tmp/gen_zhihu_exports.py`（一次性）
+
+## [2026-09-25] 目录改名 | posts/ 全部 51 篇
+
+`posts/<slug>` → `posts/<YYYY-MM-DD>-<slug>`（日期取 frontmatter，缺者回填总目日期），便于按文件名排序即按发布时间排序：
+
+- 44 个已入库目录走 `git mv`，7 个未入库目录（the-pacified、zhiyao-*、yi-*、yu-zhi、zhe-xue 等）走普通移动
+- 同步更新：`index.md`、`zhihu-index.md` 路径列；各篇 `publish.json` 内绝对路径（input/cover/wechat_cover）；`AGENTS.md` 与 `docs/` 三份手册的目录约定
+- Git slug 不变，线上 URL 不受影响

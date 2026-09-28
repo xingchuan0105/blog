@@ -3,7 +3,7 @@
 ## 结构：folder-per-post
 
 ```
-posts/<slug>/
+posts/<YYYY-MM-DD>-<slug>/
   index.md        # 手稿（YAML frontmatter + 正文），发布脚本的 input
   images/         # 本篇全部图：封面、插图。相对引用 images/xx.jpg
   publish.json    # Ghost 发布配置（deploy-blog-post.sh 的参数文件）
@@ -22,12 +22,12 @@ posts/<slug>/
 
 1. `ideas/` 一句话选题，一行一条，攒着不展开。
 2. `drafts/<slug>.md`（图多时也可成目录）写作中稿件，`status: draft`。
-3. 发布：手稿定稿 → 补 frontmatter + `publish.json` → 按 publishing.md 发 Ghost/公众号 → **移入** `posts/<slug>/`，过程稿收进 `variants/`。
+3. 发布：手稿定稿 → 补 frontmatter + `publish.json` → 按 publishing.md 发 Ghost/公众号 → **移入** `posts/<YYYY-MM-DD>-<slug>/`，过程稿收进 `variants/`。
 4. 每次入库/发布/大改：`index.md` 更新对应行 + `log.md` 追加一行。
 
 ## 素材管理
 
-- **封面与插图源**通常在 Windows 侧：`E:\OneDrive\桌面`（AI 出图集散地）、Typora 图床 `C:\Users\xingc\AppData\Roaming\Typora\typora-user-images`。入库动作 = **复制**进 `posts/<slug>/images/` 并把引用改相对路径——源文件日后可能被清理，仓内必须自足。
+- **封面与插图源**通常在 Windows 侧：`E:\OneDrive\桌面`（AI 出图集散地）、Typora 图床 `C:\Users\xingc\AppData\Roaming\Typora\typora-user-images`。入库动作 = **复制**进 `posts/<YYYY-MM-DD>-<slug>/images/` 并把引用改相对路径——源文件日后可能被清理，仓内必须自足。
 - **素材即证据**：手稿引用的每张图都要在 images/ 里找得到；收稿时缺图先补（桌面/Typora/CDN 回抓）。
 - 外部引用（原文链接、资料页）留在 frontmatter `source` 或正文链接，不复制第三方全文进仓。
 

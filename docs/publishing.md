@@ -17,10 +17,10 @@
 
 ```bash
 cd /home/chuan/context-osv6
-bash scripts/deploy-blog-post.sh /home/chuan/blog/posts/<slug>/publish.json
+bash scripts/deploy-blog-post.sh /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/publish.json
 ```
 
-`publish.json` 字段：`input`（手稿绝对路径）、`title`、`slug`、`author`、`excerpt`、`cover`（本地封面绝对路径）、`blog_url`。本仓每篇 `posts/<slug>/publish.json` 已按此生成。
+`publish.json` 字段：`input`（手稿绝对路径）、`title`、`slug`、`author`、`excerpt`、`cover`（本地封面绝对路径）、`blog_url`。本仓每篇 `posts/<YYYY-MM-DD>-<slug>/publish.json` 已按此生成。
 
 脚本做的事（无需手工重复）：
 1. `scripts/article_html.py manifest` 列出手稿引用的本地图片 → scp 到 VPS `/data/ghost/content/images/<YYYY>/<MM>/`，正文引用重写为 CDN URL；
@@ -35,7 +35,7 @@ bash scripts/deploy-blog-post.sh /home/chuan/blog/posts/<slug>/publish.json
 ```bash
 cd /home/chuan/contextlm-marketing
 set -a && source .env && set +a
-python3 pipelines/ghost_push_draft.py /home/chuan/blog/drafts/<file>.md   # 或 posts/<slug>/index.md
+python3 pipelines/ghost_push_draft.py /home/chuan/blog/drafts/<file>.md   # 或 posts/<YYYY-MM-DD>-<slug>/index.md
 ```
 
 规则（来自 `runbooks/publish-gate.md`）：**API/脚本只建 draft，发布按钮只能人点**。配图另有 `pipelines/ghost_upload_image.py`。
@@ -45,9 +45,9 @@ python3 pipelines/ghost_push_draft.py /home/chuan/blog/drafts/<file>.md   # 或 
 ```bash
 cd /home/chuan/context-osv6
 python3 scripts/wechat-publish.py \
-  --input /home/chuan/blog/posts/<slug>/index.md \
+  --input /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/index.md \
   --title "<标题>" --cover <封面图> --digest "<摘要>" \
-  --push --result /home/chuan/blog/posts/<slug>/wechat-result.json
+  --push --result /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/wechat-result.json
 ```
 
 - 仅导出不推送：把 `--push` 换成 `--export out.html`（产出可直接粘贴进公众号编辑器的内联样式 HTML，本仓 `posts/*/wechat.html` 即此物）。
@@ -60,15 +60,15 @@ python3 scripts/wechat-publish.py \
   sshpass -p "$VPS_MAIN_PASSWORD" ssh -o StrictHostKeyChecking=no "$S" "mkdir -p /tmp/wpub"
   sshpass -p "$VPS_MAIN_PASSWORD" scp -o StrictHostKeyChecking=no \
     scripts/wechat-publish.py scripts/article_html.py \
-    /home/chuan/blog/posts/<slug>/index.md \
-    /home/chuan/blog/posts/<slug>/images/00-cover-2x1.jpg "$S:/tmp/wpub/"
+    /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/index.md \
+    /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/images/00-cover-2x1.jpg "$S:/tmp/wpub/"
   sshpass -p "$VPS_MAIN_PASSWORD" ssh "$S" \
     "cd /tmp/wpub && WECHAT_APP_ID='$WECHAT_APP_ID' WECHAT_APP_SECRET='$WECHAT_APP_SECRET' \
      python3 wechat-publish.py --input index.md --title '<标题>' --digest '<摘要>' \
      --cover 00-cover-2x1.jpg --push --result wechat-result.json && cat wechat-result.json"
   # 回存回执
   sshpass -p "$VPS_MAIN_PASSWORD" scp "$S:/tmp/wpub/wechat-result.json" \
-    /home/chuan/blog/posts/<slug>/wechat-result.json
+    /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/wechat-result.json
   ```
 - 推送只进**草稿箱**；群发/发布在公众号后台由人操作。
 

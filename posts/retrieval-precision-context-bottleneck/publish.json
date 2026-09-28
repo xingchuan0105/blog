@@ -1,9 +1,0 @@
-{
-  "input": "/home/chuan/blog/posts/retrieval-precision-context-bottleneck/index.md",
-  "title": "检索精度从哪来——把 RAG 理解为一种突破上下文瓶颈的技术",
-  "slug": "retrieval-precision-context-bottleneck",
-  "author": "邢川",
-  "excerpt": "",
-  "cover": "/home/chuan/blog/posts/retrieval-precision-context-bottleneck/images/0c9c77da-e79c-4979-befb-51faf5796693.jpg",
-  "blog_url": "https://blog.contextlm.top/retrieval-precision-context-bottleneck/"
-}

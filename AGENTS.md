@@ -22,7 +22,7 @@
 
 ## 仓库地图
 
-- `posts/<slug>/` — 已发表文章（含 7 篇仅公众号的历史推广文）。`index.md` 手稿 · `images/` 图 · `wechat.html` 公众号排版稿 · `publish.json` Ghost 发布配置 · `variants/` 过程稿。
+- `posts/<YYYY-MM-DD>-<slug>/` — 已发表文章（含 7 篇仅公众号的历史推广文）。`index.md` 手稿 · `images/` 图 · `wechat.html` 公众号排版稿 · `publish.json` Ghost 发布配置 · `variants/` 过程稿。
 - `drafts/` — 未发布草稿。`ideas/` — 一句话选题。
 - `index.md` — 全部文章总目（渠道状态、标签、链接）。
 - `log.md` — 操作日志，格式 `## [YYYY-MM-DD] <操作> | <对象>`。

@@ -8,7 +8,7 @@
 
 - 题材坐标（从已有 40 篇归纳）：商业/经济评论（预制菜、诺贝尔经济学奖、商业老登）、技术与人（Palantir、Karp、AI 记忆、后就业时代）、方法论合集（十六种网络效应系列 = tag `合集`）、读书/资料分享（tag `分享`），其余 `观点`。
 - Ghost 标签只有三个：`观点` / `合集` / `分享`，发布时按此归类。
-- 封面惯例：16:9 主图（Ghost feature image）+ 2:1 裁切（公众号封面）；图多为 AI 生成（grok/Gemini/Codex 出图），入库放 `posts/<slug>/images/`。
+- 封面惯例：16:9 主图（Ghost feature image）+ 2:1 裁切（公众号封面）；图多为 AI 生成（grok/Gemini/Codex 出图），入库放 `posts/<YYYY-MM-DD>-<slug>/images/`。
 - 体例（近 5 篇定型）：`# 主标题：副标题` → 开头 1–2 段 `>` 引语式破题 → 小节制（##）推进 → 结尾回扣。长文 5k–15k 字。
 - **排版规范**：手稿字距/标点/结构/frontmatter 细则见 [typography.md](typography.md)，定稿前过一遍自检清单。
 
