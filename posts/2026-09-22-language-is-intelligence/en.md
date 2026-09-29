@@ -6,8 +6,8 @@ status: published
 lang: en
 tags: [English]
 channels:
-  ghost: ""
-  x: pending
+  ghost: "https://blog.contextlm.top/en-language-is-intelligence/"
+  x: "https://x.com/i/status/2104961248228151330"
 ---
 
 # How to Make LLMs Talk Like Humans: On Banishing Adverbs, and Why Language Is Intelligence

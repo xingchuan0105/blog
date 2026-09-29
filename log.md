@@ -93,3 +93,9 @@
 - `deploy-blog-post.sh publish.en.json` 一次跑通：自动建 `English` tag 并挂载；`https://blog.contextlm.top/en-language-is-intelligence/` 200，`/tag/english/` 入口页验证收录
 - X 凭据四值入 `avrag-rs/.env`；`GET /2/users/me` 验证签名通过（@cHuaNXiNg105），credit 有余额
 - 待：首个 X thread 实发（77 推 ≈ $1.34）
+
+## [2026-09-29] x-thread | en-language-is-intelligence
+
+- 首个 X thread 实发成功：2 条长推（Premium 25k 上限生效，--limit 8000），首条 https://x.com/i/status/2104961248228151330
+- 实际花费 ≈ $0.215（1 条普通 + 1 条含链接）
+- 账号 @cHuaNXiNg105 `subscription_type=Premium` 已验证生效
