@@ -87,3 +87,9 @@
 - 约定：英文手稿 `posts/<dir>/en.md`、`publish.en.json`（slug `en-` 前缀 + `tags:["English"]`）、`thread.json`、`x-result.json`；英文入口 `/tag/english/`
 - X API 现为 pay-per-use：普通推 $0.015/条、含链接 $0.20/条；凭据 X_API_KEY 等四值待用户提供后入 `avrag-rs/.env`
 - 试点：`posts/2026-09-22-language-is-intelligence/` 完成 en.md 翻译 + publish.en.json + thread.json（77 推，预估 $1.34）
+
+## [2026-09-29] publish | en-language-is-intelligence
+
+- `deploy-blog-post.sh publish.en.json` 一次跑通：自动建 `English` tag 并挂载；`https://blog.contextlm.top/en-language-is-intelligence/` 200，`/tag/english/` 入口页验证收录
+- X 凭据四值入 `avrag-rs/.env`；`GET /2/users/me` 验证签名通过（@cHuaNXiNg105），credit 有余额
+- 待：首个 X thread 实发（77 推 ≈ $1.34）
