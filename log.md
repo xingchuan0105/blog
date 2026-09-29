@@ -79,3 +79,11 @@
 - 51 篇全部转换成功，无失败
 - 分发路径改为：创作中心 → 写文章 → 文档导入（docx），原 `zhihu.html` 保留为富文本粘贴备选
 - `zhihu-index.md` 使用说明已更新
+
+## [2026-09-29] 新增 X 英文发布链路 | 通道 D
+
+- `context-osv6/scripts/x-publish.py` 新建：`split`（en.md → thread.json，≤280 字符/推，i/N 编号，References 截断）与 `post`（OAuth 1.0a 发 thread，x-result.json 断点续传，--dry-run 预估费用）
+- `deploy-blog-post.sh` 扩展：`publish.json` 支持 `tags` 字段，远端直写 `tags`/`posts_tags` 表
+- 约定：英文手稿 `posts/<dir>/en.md`、`publish.en.json`（slug `en-` 前缀 + `tags:["English"]`）、`thread.json`、`x-result.json`；英文入口 `/tag/english/`
+- X API 现为 pay-per-use：普通推 $0.015/条、含链接 $0.20/条；凭据 X_API_KEY 等四值待用户提供后入 `avrag-rs/.env`
+- 试点：`posts/2026-09-22-language-is-intelligence/` 完成 en.md 翻译 + publish.en.json + thread.json（77 推，预估 $1.34）

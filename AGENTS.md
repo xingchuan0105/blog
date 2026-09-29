@@ -14,7 +14,7 @@
 
 | 任务 | 必读 |
 |---|---|
-| 发布/更新文章到 Ghost 或公众号 | [docs/publishing.md](docs/publishing.md) |
+| 发布/更新文章到 Ghost、公众号或 X（英文版） | [docs/publishing.md](docs/publishing.md) |
 | 写营销文、选题、口径、渠道切片 | [docs/writing-standards.md](docs/writing-standards.md) |
 | 定稿前排版自检 | [docs/typography.md](docs/typography.md) |
 | 入库新文章、整理素材、维护索引 | [docs/repo-conventions.md](docs/repo-conventions.md) |
@@ -22,7 +22,7 @@
 
 ## 仓库地图
 
-- `posts/<YYYY-MM-DD>-<slug>/` — 已发表文章（含 7 篇仅公众号的历史推广文）。`index.md` 手稿 · `images/` 图 · `wechat.html` 公众号排版稿 · `publish.json` Ghost 发布配置 · `variants/` 过程稿。
+- `posts/<YYYY-MM-DD>-<slug>/` — 已发表文章（含 7 篇仅公众号的历史推广文）。`index.md` 手稿 · `images/` 图 · `wechat.html` 公众号排版稿 · `publish.json` Ghost 发布配置 · `variants/` 过程稿。英文版：`en.md` 英文手稿 · `publish.en.json`（slug 加 `en-` 前缀）· `thread.json` X 推文串 · `x-result.json` 发推回执。
 - `drafts/` — 未发布草稿。`ideas/` — 一句话选题。
 - `index.md` — 全部文章总目（渠道状态、标签、链接）。
 - `log.md` — 操作日志，格式 `## [YYYY-MM-DD] <操作> | <对象>`。

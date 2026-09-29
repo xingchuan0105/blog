@@ -1,6 +1,6 @@
 # 发布链路手册（已跑通路径）
 
-三条发布通道：**Ghost 博客**（blog.contextlm.top，主阵地）、**微信公众号**（草稿箱）、Ghost Admin API（仅草稿）。
+四条发布通道：**Ghost 博客**（blog.contextlm.top，主阵地）、**微信公众号**（草稿箱）、Ghost Admin API（仅草稿）、**X thread**（英文版全文）。
 
 ## 凭据位置（只记位置，不记值）
 
@@ -8,6 +8,7 @@
 |---|---|
 | VPS SSH（`VPS_MAIN_HOST/USER/PASSWORD`） | `context-osv6/avrag-rs/.env` |
 | 公众号（`WECHAT_APP_ID/APP_SECRET`） | 同上 |
+| X API（`X_API_KEY/X_API_SECRET/X_ACCESS_TOKEN/X_ACCESS_TOKEN_SECRET`） | 同上 |
 | Ghost Admin API key（`GHOST_ADMIN_API_KEY`，`id:secret`） | `contextlm-marketing/.env` |
 | Ghost 后台账号 | `admin@contextlm.com`（2026-05-24 重置过弱密码，登录后先确认/修改；VPS docker-compose 里 `security__staffDeviceVerification=false` 免设备验证） |
 
@@ -20,7 +21,7 @@ cd /home/chuan/context-osv6
 bash scripts/deploy-blog-post.sh /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/publish.json
 ```
 
-`publish.json` 字段：`input`（手稿绝对路径）、`title`、`slug`、`author`、`excerpt`、`cover`（本地封面绝对路径）、`blog_url`。本仓每篇 `posts/<YYYY-MM-DD>-<slug>/publish.json` 已按此生成。
+`publish.json` 字段：`input`（手稿绝对路径）、`title`、`slug`、`author`、`excerpt`、`cover`（本地封面绝对路径）、`blog_url`、可选 `tags`（标签名数组，远端自动建 tag 并挂到 post）。本仓每篇 `posts/<YYYY-MM-DD>-<slug>/publish.json` 已按此生成。
 
 脚本做的事（无需手工重复）：
 1. `scripts/article_html.py manifest` 列出手稿引用的本地图片 → scp 到 VPS `/data/ghost/content/images/<YYYY>/<MM>/`，正文引用重写为 CDN URL；
@@ -71,6 +72,34 @@ python3 scripts/wechat-publish.py \
     /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/wechat-result.json
   ```
 - 推送只进**草稿箱**；群发/发布在公众号后台由人操作。
+
+## 通道 D：X thread（英文全文）
+
+约定：英文手稿 `posts/<dir>/en.md`，Ghost 配置 `publish.en.json`（`slug` 统一 `en-<原slug>`，`tags: ["English"]`），thread 定义 `thread.json`，发推回执 `x-result.json`。英文文章入口 = `https://blog.contextlm.top/tag/english/`。
+
+```bash
+cd /home/chuan/context-osv6
+# 1. Ghost 发英文全文（同通道 A）
+bash scripts/deploy-blog-post.sh /home/chuan/blog/posts/<dir>/publish.en.json
+
+# 2. 拆分 thread 并预览
+python3 scripts/x-publish.py split \
+  --input /home/chuan/blog/posts/<dir>/en.md \
+  --output /home/chuan/blog/posts/<dir>/thread.json \
+  --title "<英文标题>" --link "https://blog.contextlm.top/en-<slug>/"
+
+# 3. 干跑：逐条看推文与费用
+python3 scripts/x-publish.py post \
+  --thread /home/chuan/blog/posts/<dir>/thread.json \
+  --result /home/chuan/blog/posts/<dir>/x-result.json --dry-run
+
+# 4. 实发（去掉 --dry-run）
+```
+
+- **拆分规则**：按 markdown 块→段落→句→词逐级贪心装填，≤280 字符/推（非会员上限），`i/N` 前缀编号，跨块续接加 `…` 标记；`References/引用` 标题后内容不进 thread；文内链接被剥掉（含 URL 的推 $0.20/条，普通推 $0.015/条），博客链接只在末条。
+- **断点续传**：每条发完即写 `x-result.json`；中断/余额不足（HTTP 402）后重跑自动从断条继续。thread.json 改动后 hash 不匹配则从头发。
+- **节奏**：批量发布每天 1–2 个 thread，避免新号触发风控；`--interval` 控制条间间隔（默认 2s）。
+- X API 为 pay-per-use：credit 在 developer.x.com 预购；干跑输出预估费用。
 
 ## VPS 事实
 

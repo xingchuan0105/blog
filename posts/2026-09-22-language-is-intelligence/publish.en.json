@@ -1,0 +1,10 @@
+{
+  "input": "/home/chuan/blog/posts/2026-09-22-language-is-intelligence/en.md",
+  "title": "How to Make LLMs Talk Like Humans: On Banishing Adverbs, and Why Language Is Intelligence",
+  "slug": "en-language-is-intelligence",
+  "author": "Xing Chuan",
+  "excerpt": "Stephen King declared the road to hell is paved with adverbs. Two decades on, LLM outputs gush with 'essentially' and 'crucially'. The war on modifiers touches the core secret of intelligence: language is not a tool the mind uses — it is the substance of human intelligence.",
+  "cover": "/home/chuan/blog/posts/2026-09-22-language-is-intelligence/images/00-cover-16x9.jpg",
+  "blog_url": "https://blog.contextlm.top/en-language-is-intelligence/",
+  "tags": ["English"]
+}
