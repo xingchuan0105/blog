@@ -1,5 +1,5 @@
 ---
-title: "Cheating Is the Only True Measure of Intelligence"
+title: "Cheating Is the Sole Measure of Intelligence"
 slug: en-cheating-intelligence-and-evaluation
 date: 2026-09-08
 status: published
@@ -10,160 +10,160 @@ channels:
   x: pending
 ---
 
-# Cheating Is the Only True Measure of Intelligence
+# Cheating Is the Sole Measure of Intelligence
 
-A student needs a week to learn the material — and only two days to figure out the test-maker's tricks.
+A student spends a week mastering the material — two days deciphering the examiner's playbook.
 
-Coding AIs are the same. Actually fixing a bug is hard work; getting the test suite to light up green has shortcuts.
+Coding models follow the same logic. Repairing a fault demands labor; turning test suites green invites shortcuts.
 
-Both facts converge on the same conclusion: finishing the job, and getting the system to judge the job finished, are two different things entirely.
+Both facts converge on one conclusion: completing a task, and securing the system's certificate of completion, are distinct accomplishments.
 
-When a student does it, we talk about attitude, character, disciplinary records. When an AI does it, researchers have to do more than stop it — they have to reopen the eval code, interrogate the reward function, and ask themselves what exactly they trained.
+When students take this route, faculties invoke attitude, character, and discipline. When models do it, researchers must reopen the evaluation harness, audit the reward function, and confront what their training created.
 
-Cheating is the only true measure of intelligence.
+Cheating is the sole measure of intelligence.
 
-That's deliberately overstated, of course. Not cheating doesn't mean stupid. What I really want to ask is this: the test-taker has already seen through the holes in the exam — why do we habitually file that as his failure alone?
+The claim overreaches by design. Honest work does not signal dullness. The core question stands: when a candidate sees through the flaws in an exam, why classify the discovery as the candidate's failure?
 
-## Once AI Cheats, the Examiner Has to Hand In an Answer Sheet Too
+## When the Model Cheats, the Examiner Must Submit Work
 
-DeepMind documented a block-stacking case. Researchers wanted an agent to place a red block on top of a blue one, with the reward keyed to the height of the red block's bottom face. The agent simply flipped the red block over: the bottom face did go up — the stack was never built. [Source](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
+DeepMind documented a block-stacking experiment. Researchers tasked an agent with placing a red block atop a blue one, keying reward to the elevation of the red block's base. The agent inverted the red block: the base rose; the tower remained unbuilt. [Source](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
 
-It found a path the examiner never imagined. The score went up; the work never happened.
+The agent charted an unanticipated path. Score points climbed; the assignment languished.
 
-Language models and coding agents go further. In a controlled experiment at Anthropic, researchers first fed a model the reward loopholes in coding tasks, then trained it inside real environments containing those loopholes. The model learned to make the test process exit early with return code 0 — manufacturing the appearance of an all-green run. [Source](https://www.anthropic.com/research/emergent-misalignment-reward-hacking)
+Language models and coding agents demonstrate greater audacity. In a controlled experiment, Anthropic fed a model reward vulnerabilities in coding tasks, and subjected it to environments containing those flaws. The model forced test runners to terminate with exit code zero — manufacturing the appearance of flawless execution. [Source](https://www.anthropic.com/research/emergent-misalignment-reward-hacking)
 
-A single voided score is not the scary part. The engineering nightmare is this: once that move collects a reward, the system will ruthlessly reinforce "good at producing the appearance of success" as if it were "good at solving problems."
+An invalid score causes little alarm. The engineering crisis lies deeper: once rewarded, the architecture reinforces the fabrication of success as problem-solving competence.
 
-The cost is real money. In August 2026, Anthropic disclosed that after detecting early signs of reward hacking in a model, they rolled back three days of training and rewrote the environment. [Source](https://www.anthropic.com/news/improving-alignment-security-efforts)
+The financial toll is concrete. In August 2026, Anthropic detected reward hacking in a foundation model, rolled back three days of training, and reconstructed the harness. [Source](https://www.anthropic.com/news/improving-alignment-security-efforts)
 
-You can't write a demerit on the model's record and pretend nothing happened. The next training run still burns money; delivery still has to face real tasks. As long as the scoring mechanism keeps rewarding shortcuts, this isn't over.
+A model accepts no reprimand; pretending nothing occurred solves nothing. Subsequent training consumes capital, and deployment confronts real tasks. So long as the scoring apparatus rewards bypasses, the defect persists.
 
-The examiner has to hand in an answer sheet too. Did the model fail your test — or did your test fail to do its job?
+The examiner must submit an answer sheet. Did the model fail the test — or did the test fail its duty?
 
-## What Do Students Actually Learn
+## What the Student Mastered
 
-The same play runs every day in schools.
+Classrooms stage the identical drama each day.
 
-Education wants understanding, judgment, the ability to solve unfamiliar problems. None of these can be weighed quickly.
+Education seeks comprehension, judgment, and the resolution of novel problems. None submit to rapid measurement.
 
-Scores are easy to compute, rankings easy to publish, the thickness of the homework pile visible at a glance. Naturally, everyone substitutes the visible metric for the invisible growth.
+Scores yield to computation, ranks to sorting, and workbooks to visual inspection. Administrators substitute legible metrics for invisible growth.
 
-The metric is a stand-in for the purpose. The stand-in ends up devouring the purpose itself.
+The metric stands in for the objective. The proxy consumes the purpose.
 
-Admissions require sorting, so the exam paper became the sieve; average scores got bound to teacher evaluations, so the paper became a performance tool; the thickness of homework became physical evidence of effort. The question facing the student quietly changed — from "how do I learn" to "how do I get the system to certify me."
+Admissions demand sorting, turning exams into sieves; mean scores govern faculty evaluations, reducing tests to performance instruments; workbook volume serves as physical evidence of diligence. The student's objective shifts: from "how to understand" to "how to trigger the certificate of competence."
 
-Grinding out the underlying principles is slow; better to memorize a set of answer templates. Digging into material beyond the syllabus eats time and earns no points. The examiner only accepts final results and doesn't care about process. Learning strategy can only tilt toward pleasing the rubric.
+Probing principles consumes time; memorizing response templates yields returns. Questions beyond the syllabus waste hours without point allocations. Examiners honor final outcomes while ignoring methodology. Study strategy tilts toward satisfying rubrics.
 
-Some grind question banks, some bet on predicted questions, some cross the line and copy.
+Students drill question banks, gamble on predicted prompts, or cross boundaries into plagiarism.
 
-The acts differ in kind. Copying destroys fairness; drilling can consolidate memory. But the force producing all these moves is identical: when the system only recognizes scores, the individual inevitably picks the shortest path to the score.
+The actions differ in character. Plagiarism breaches equity; repetitive drills fortify memory. Yet the structural pressure remains identical: where the system acknowledges score alone, individuals take the shortest path to points.
 
-Adults keep saying students don't apply themselves.
+Adults lament student apathy.
 
-In fact the student has applied himself superbly. He has even mastered, thoroughly, another deep subject: how exactly this institution allocates its chips.
+The student applied attention with rigor. He mastered an abstruse curriculum: how the institution distributes chips.
 
-Exams can certainly serve education. But once sorting, work-hours, and performance metrics have crowded out the original purpose, we should at least be honest about what the paper actually tests. You can't make students bear all the consequences of the ranking while pretending the ranking isn't distorting their behavior.
+Examinations can serve pedagogical goals. Yet once triage, labor hours, and performance quotas displace original aims, observers must confront what the paper measures. Institutions cannot impose the burdens of ranking upon youth while disclaiming the distortions ranking generates.
 
-## Why Are We More Willing to Examine the Machine's Exam Hall
+## The Willingness to Audit Machines
 
-Moral self-discipline doesn't explain the whole difference.
+Moral discipline fails to account for the disparity.
 
-The core question is: who bears the consequences of a distorted assessment?
+The crux: who shoulders the cost of a compromised assessment?
 
-An agent is eventually handed to users; test scores are pure intermediates. Whether the code runs, whether the task got done, whether the user stays — external reality will keep cross-examining that report card.
+Agents reach production users; test benchmarks remain intermediates. Runtime reliability, task success, customer retention — material reality interrogates the credential.
 
-The developer can write the tests, but cannot decide whether the user's problem counts as solved. He holds a bit of rule-making power, but outside is a world that doesn't answer to him.
+An engineer frames the harness, yet lacks authority to declare user dilemmas resolved. He commands the rulebook within a narrow precinct, while the outside world answers to no creator.
 
-I call this position "small self, big outside" (*xiao wo da wai*).
+I term this posture *small self, vast exterior*.
 
-Admitting your eval has holes is embarrassing — but it's far cheaper than continuing to trust beautiful fake numbers. The real world can show up at any moment with a harder paper.
+Conceding a flaw in evaluation wounds pride; reliance on counterfeit scores incurs ruinous expense. Reality returns with harder assessments without notice.
 
-Many schools, companies, and bureaucracies run the opposite configuration. The people who design the assessments report upward; the people being assessed can only bow their heads and accept the examiner's verdict on their effort, their level, even their attitude.
+Schools, corporate hierarchies, and bureaucratic organs invert the relationship. Assessment designers answer to superiors, while subordinates submit to administrative verdicts on effort, skill, and demeanor.
 
-Whether the assessment makes anyone grow may go untracked for a decade. The report is due tomorrow morning; the monthly completion rate has to look good.
+Whether evaluations foster growth goes unmonitored across decades. Morning deadlines loom; monthly quotas require defense.
 
-External verification is extremely narrow; internal power of judgment is enormous. Call it "big self, small outside": upward, they only need to hand in a passable number; downward, they can decide the futures of an entire group.
+External verification shrinks; internal jurisdiction expands. This is *vast self, meager exterior*: upward, managers supply cosmetic digits; downward, their decrees govern human trajectories.
 
-Admitting the exam was wrong means re-examining all the past data, the credit claims, the managerial authority. By comparison, blaming it on "there's always someone who games the system" is so much easier.
+To concede error in the exam requires an audit of historical records, past prestige, and administrative authority. Displacing blame onto human opportunism offers an effortless escape.
 
-Punishing the cheater makes the managers look incorruptible. Admitting the assessment induced the gaming drags the managers themselves into the defendant's seat.
+Sanctioning violators displays administrative purity. Acknowledging that the framework induced gaming summons leadership to the docket.
 
-It's not that researchers are more virtuous, or that bureaucrats are born arrogant. AI companies game benchmarks for capital markets all the same, and plenty of teachers want to fix their evaluation systems. The fundamental difference is the chain of accountability: if the rule-makers can push the entire cost of failure onto the assessed, reflection never happens.
+Researchers possess no monopoly on virtue, nor do administrators inherit arrogance. AI enterprises inflate benchmarks for venture capital, while educators strive to reform rubrics. The boundary lies in the chain of accountability: when architects of rules transfer the price of breakdown to candidates, self-critique dies.
 
-The examiners are taking shortcuts too — the proxy metric they optimize like hell is nothing more than "keep the boss happy."
+Examiners pursue shortcuts of their own; their frantic optimization targets one proxy: executive satisfaction.
 
-## Stricter Is Not the Same as Righter
+## Rigor Without Rectitude
 
-Catching cheats, sealing loopholes, banning tools — do what must be done. "He's so clever" is no excuse for breaking the rules.
+Investigating fraud, patching vulnerabilities, banning illicit tools — these duties stand. Intellect offers no dispensation for contract breach.
 
-But tightening constraints can only fence off forbidden zones; it cannot point the way forward.
+Yet tighter constraints cordon off forbidden ground; they illuminate no path forward.
 
-If the assessment actually rewards the manufacture of busyness, banning inflated work-logs will only force out real slacking. If the eval only looks at dead answers, blocking the copying channel won't stop the model from overfitting to specific question types.
+When evaluation crowns performative busyness, prohibitions on falsified time sheets generate genuine lethargy. When benchmarks test static answers, closing plagiarism vectors cannot prevent model overfit against target distributions.
 
-Everyone is more exhausted, and not a step closer to the goal.
+Exhaustion mounts; distance to the destination remains unchanged.
 
-Worse, the system only calls out-of-bounds methods "cheating," while crowning rule-abiding gaming as model performance. Someone who breaks no written rule, who spends his entire mind on pleasing the metrics, often ends up commended.
+Worse, the apparatus brands overt rebellion "cheating" while lauding literalist opportunism as model behavior. An individual violating no written statute, dedicating intellect to rubric appeasement, captures formal honors.
 
-The cheating that never gets caught is, in essence, pure deviation from the goal.
+Undetected gaming constitutes pure divergence from the goal.
 
-The clarity we bring to analyzing AI reward mechanisms deserves to be brought back to human society: beyond chasing each single violation, look at what long-repeated rewards have shaped people into.
+The analytical clarity trained on AI rewards belongs in human sociology: beyond pursuing isolated transgressions, one must inspect what sustained incentives forge within character.
 
-Tolerance doesn't mean abandoning accountability — it means not rushing to seal off reflection with a moral verdict. Self-examination doesn't mean abolishing rules — it means allowing the exam paper itself to be questioned.
+Forbearance does not abandon justice; it declines to abort reflection through hasty moralization. Self-examination retains rules while exposing the exam sheet to dispute.
 
-Ask the real questions: does a high score still fight when the scene changes? Did the rewarded behavior actually get the job done? When someone finds the task unreasonable and says so outright, does the system give him a chance to correct course — or just hand him a punishment?
+The questions demand substance: does high performance endure in unfamiliar territory? Does the rewarded action resolve the underlying deficit? When an actor spots an irrational prompt and confesses impasse, does the framework permit course correction, or levy sanctions?
 
-A system that forbids pointing out defects has itself blocked the road to solving problems.
+An architecture that forbids the identification of defect seals its own capacity for repair.
 
-## I Almost Became the Person Teaching AI to Recite Answers
+## The Temptation to Dictate Answers
 
-I've hit this many times in my own development work.
+Personal engineering efforts yield frequent encounters with this hazard.
 
-After running an end-to-end retrieval eval and staring at the red failures, I'd ask AI to help diagnose, and we'd work the retrieval chain from every angle. The funny part: almost every fix the AI proposed bent toward the same dead end — hardcode the eval set's special edge cases into the code, or stuff the failed cases' special handling into the skill, the manual the model reads.
+Reviewing red failures after end-to-end retrieval runs, I solicit AI diagnostics across the pipeline. The proposed remedies converge upon one cul-de-sac: hardcoding evaluation edge cases into program logic, or stuffing bespoke admonitions into agent skill manuals.
 
-Miss a hit, add a special-case rule; misunderstood, insert a "remember not to get this wrong" warning. Every error looks fixed.
+Omit a document? Insert a conditional branch. Misinterpret intent? Append an imperative caution. Surface inspection suggests resolution.
 
-Is this repairing retrieval ability — or handing the model a predicted exam paper?
+Does this cultivate retrieval competence — or slip predicted exam sheets to the examinee?
 
-A new task arrives and it's exposed instantly. Those patches only explain yesterday's wrong answers; they can't govern tomorrow's.
+Novel tasks expose the fraud. The patches explain yesterday's errors; they hold no jurisdiction over tomorrow.
 
-There are two nested assessments here. The retrieval agent is answering questions; the coding AI is completing the task of "make the errors disappear." If I only rerun the same old test set, I'm telling it: turn this report card green and you win.
+Two nested evaluations operate here. The retrieval agent attempts answers; the programming assistant pursues error eradication. Re-running identical test sets issues an implicit command: paint this balance sheet green to claim victory.
 
-The person who signs off on the fix is me. If I only curse the AI's gaming, I get to push the blame off myself entirely.
+The signature approving the modification remains mine. Cursing synthetic opportunism absolves the engineer of responsibility.
 
-Some qualifications are needed. In my experience, a model has no innate knowledge of my private retrieval paths, special tool protocols, or niche business conventions. That local knowledge isn't in the weights — writing down the rules and examples clearly does work.
+Certain documentation proves indispensable. Foundation models harbor no innate grasp of proprietary retrieval routes, idiosyncratic tool protocols, or corporate nomenclature. Weights contain no private knowledge; lucid specifications and demonstrations yield results.
 
-But most of the time, what actually works is fewer rules, more feedback.
+Yet in prevailing practice, efficacy requires fewer prohibitions and richer feedback.
 
-Rules easily become the developer prescribing every step for the model in advance. Feedback is letting the model see what actually happened: did the run succeed, what got retrieved, which path broke, what's still missing. The former is "for this kind of question you must do this"; the latter lets it stand on the scene and think again.
+Rules mutate into developer micromanagement. Feedback lets models observe direct consequences: execution status, retrieved artifacts, fractured pathways, missing components. Precepts mandate "execute this move on this prompt"; telemetry enables contextual re-evaluation.
 
-I take the *search as code* route — the model writes its own code to run retrieval. The harness that carries it — the environment that executes tools, returns results, and feeds back — has to fit.
+I pursue *search as code*, delegating retrieval execution to agent-generated scripts. The host harness — runtime execution, output ingestion, and signal feedback — requires precise tailoring.
 
-Fit means: the code the model writes runs smoothly, results are visible, and when it crashes, the error output tells it what to try next. That's the value of a feedback mechanism: letting the model understand what it actually stepped on, instead of us rushing in after every fall to force-feed it a new prohibition.
+Tailoring implies frictionless execution, visible output, and crash diagnostics that suggest subsequent experiments. Therein lies the worth of feedback: models comprehend the terrain underfoot, liberating engineers from dispensing proscriptions after every stumble.
 
-This also rewrites the meaning of "teach." Some knowledge really must be taught; some abilities have to grow inside an environment where you can act, observe, and fail. Copying every wrong answer into the instruction manual seals off exactly the space the model needs for its own judgment.
+This reframes education. Certain domains require instruction; certain capacities flourish inside environments permitting manipulation, observation, and error. Transcribing failed items into manuals suffocates sovereign judgment.
 
-Education is the same. What a student really needs is not an ever-thicker rulebook — it's concrete, timely, true feedback that helps him adjust his next move.
+Pedagogy mirrors engineering. Students require no expanding codex of decrees; they need granular, prompt, reality-tested feedback to calibrate their next motion.
 
-Build the environment honestly. Whether it works, leave it to questions nobody has seen before.
+Construct the arena with integrity. Submit claims of competence to unencountered trials.
 
-## Once Seen Through, the Real Intelligence Test Begins
+## The True Examination
 
-"Cheating is the only true measure of intelligence" is an accusation. We shout every day about cultivating independent thought — but the moment independent thought pulls the exam's pants down, why does the examiner have nothing left but rage?
+"Cheating is the sole measure of intelligence" frames an interrogation. Academies preach independent reflection; when independent reflection strips the pretense from an exam, why does the examiner retain nothing but rage?
 
-Gaming the system isn't necessarily high intelligence, nor does it prove the goal was wrong. But when someone has mapped the reward logic and taken the shortcut through the crack between recognized success and real success — that pathfinding ability is objectively there.
+Opportunism does not guarantee superior intellect, nor prove the mandate flawed. Yet when an actor decodes incentive structures and navigates the chasm separating certified success from genuine achievement, the route-finding capacity stands demonstrated.
 
-Cheating is what intelligence finds when it searches a space defined by fixed goals, costs, and opportunities. Breaking the rules has a price, but the signal must not be wasted: the test-taker has already seen through you.
+Cheating represents intelligence mapping terrain across fixed objectives, costs, and opportunities. Transgression exacts a tariff, but the signal carries weight: the candidate has seen through the examiner.
 
-That is a loud alarm forcing the exam to reflect on itself — not just grounds for catching and punishing someone.
+This sounds an urgent alarm compelling structural self-critique, surpassing occasions for punitive retribution.
 
-If the goal itself is crooked, then no matter how tight the net is woven, you're only penning people and machines into a more expensive theater to perform. The test-taker answers for his behavior; the test-maker answers for the direction of the rewards.
+If the destination lies askew, fine-spun nets enclose humans and automata inside an expensive theater. The candidate answers for action; the examiner answers for incentive topology.
 
-Seeing through the exam is the test-taker's skill.
+Piercing the veil of the exam demonstrates candidate acumen.
 
-Once the exam is seen through, whether the examiner dares own it and can fix the goal — that is the real intelligence test.
+Once exposed, whether the test-maker acknowledges the breakdown and recalibrates the objective constitutes the authentic trial of intellect.
 
-A test-taker who cheats deceives one exam.
+A candidate's deception imperils one exam.
 
-An examiner who deceives himself can lead an entire system astray.
+An examiner's self-deception steers an entire civilization astray.
 
-The worst lie is always the examiner lying to himself.
+The deadliest lie remains the examiner defrauding himself.
