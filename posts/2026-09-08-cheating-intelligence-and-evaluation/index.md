@@ -4,6 +4,7 @@ status: "published"
 channels:
   ghost: "https://blog.contextlm.top/cheating-intelligence-and-evaluation/"
   wechat: true
+  zhihu: true
 date: 2026-09-08
 ---
 

@@ -119,3 +119,7 @@
 
 - X thread 发布完成：3 条长推（--limit 8000），首条 https://x.com/i/status/2108511072454082631
 - 实际花费 ≈ $0.230
+
+## [2026-10-09] status | zhihu 同步记录
+
+- 记录 `the-pacified` 与 `cheating-intelligence-and-evaluation` 中文版已发布知乎（channels.zhihu: true）

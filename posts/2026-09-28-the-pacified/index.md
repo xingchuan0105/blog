@@ -7,6 +7,7 @@ tags: [观点]
 channels:
   ghost: ""
   wechat: pending
+  zhihu: true
 ---
 
 # 先是生产者，再是消费者，最后是“被安抚者”：AI 时代人的三次退场
