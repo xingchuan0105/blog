@@ -99,3 +99,23 @@
 - 首个 X thread 实发成功：2 条长推（Premium 25k 上限生效，--limit 8000），首条 https://x.com/i/status/2104961248228151330
 - 实际花费 ≈ $0.215（1 条普通 + 1 条含链接）
 - 账号 @cHuaNXiNg105 `subscription_type=Premium` 已验证生效
+
+## [2026-10-09] publish | en-cheating-intelligence-and-evaluation
+
+- Ghost 英文版发布：`https://blog.contextlm.top/en-cheating-intelligence-and-evaluation/`（HTTP 200），挂载 `English` tag
+- 英文手稿完成严格副词剥离（0 个 -ly 副词，0 个常见语气副词）
+
+## [2026-10-09] x-thread | en-cheating-intelligence-and-evaluation
+
+- X thread 发布完成：2 条长推（--limit 8000），首条 https://x.com/i/status/2108510928715309486
+- 实际花费 ≈ $0.215
+
+## [2026-10-09] publish | en-the-pacified
+
+- Ghost 英文版发布：`https://blog.contextlm.top/en-the-pacified/`（HTTP 200），正文 7 张插图自动上传 CDN 并改写引用
+- 英文手稿完成严格副词剥离（1 个 -ly 专有名词，0 个常见语气副词）
+
+## [2026-10-09] x-thread | en-the-pacified
+
+- X thread 发布完成：3 条长推（--limit 8000），首条 https://x.com/i/status/2108511072454082631
+- 实际花费 ≈ $0.230

@@ -6,8 +6,8 @@ status: published
 lang: en
 tags: [English]
 channels:
-  ghost: ""
-  x: pending
+  ghost: "https://blog.contextlm.top/en-cheating-intelligence-and-evaluation/"
+  x: "https://x.com/i/status/2108510928715309486"
 ---
 
 # Cheating Is the Sole Measure of Intelligence

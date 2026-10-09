@@ -6,8 +6,8 @@ status: published
 lang: en
 tags: [English]
 channels:
-  ghost: ""
-  x: pending
+  ghost: "https://blog.contextlm.top/en-the-pacified/"
+  x: "https://x.com/i/status/2108511072454082631"
 ---
 
 # First Producer, Next Consumer, at Last the "Pacified": Three Exits of Humanity in the AI Age
