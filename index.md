@@ -77,3 +77,4 @@
 
 | 日期 | 标题 | 路径 | 状态 |
 |---|---|---|---|
+| 2026-10-10 | 知乎回答：AI 时代人的核心竞争力 | `drafts/zhihu-answers/ai-age-core-competence.md` | 待发布 |
