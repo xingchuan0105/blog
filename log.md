@@ -135,3 +135,7 @@
 - Ghost 英文版发布：`https://blog.contextlm.top/en-post-employment-era/`（HTTP 200），11 张插图上传 CDN，`English` 标签挂载
 - X thread 发布完成：3 条长推（--limit 8000），首条 https://x.com/i/status/2108755921560281389
 - 实际花费 ≈ $0.415（2 条含链接 + 1 条普通长推）
+
+## [2026-10-10] publish | 知乎回答「AI 时代核心竞争力」
+
+- 知乎回答发布（STE 改写稿），原稿 `drafts/zhihu-answers/ai-age-core-competence.md` 归档为 `posts/2026-10-10-ai-age-core-competence-zhihu/`

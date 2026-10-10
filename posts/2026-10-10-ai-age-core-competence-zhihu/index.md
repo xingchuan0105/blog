@@ -1,4 +1,14 @@
-# 知乎回答草稿：在 AI 能秒答一切的时代，人的核心竞争力到底是什么？
+---
+title: "AI 时代人的核心竞争力：漫无目的的上下文（知乎回答）"
+slug: ai-age-core-competence-zhihu
+date: 2026-10-10
+status: published
+type: zhihu-answer
+channels:
+  zhihu: true
+---
+
+# 知乎回答：在 AI 能秒答一切的时代，人的核心竞争力到底是什么？
 
 > 问题：在AI能秒答一切的时代，人的核心竞争力到底是什么？
 
