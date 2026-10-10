@@ -7,6 +7,7 @@ tags: [观点]
 channels:
   ghost: "https://blog.contextlm.top/language-is-intelligence/"
   wechat: true（已进草稿箱，draft_id 见 wechat-result.json）
+  zhihu: true
 ---
 
 # 如何让 LLM 讲人话？从驱逐副词谈起，以及为什么语言就是智能

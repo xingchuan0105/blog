@@ -123,3 +123,9 @@
 ## [2026-10-09] status | zhihu 同步记录
 
 - 记录 `the-pacified` 与 `cheating-intelligence-and-evaluation` 中文版已发布知乎（channels.zhihu: true）
+
+## [2026-10-10] status | zhihu 核对修正（以创作中心截图为准）
+
+- 知乎实际已发 3 条：回答「黄仁勋 vs 辛顿」（229 阅读）、文章 `language-is-intelligence`（09-29，73 阅读）、文章 `the-pacified`（09-29，2 阅读）
+- 修正：`cheating-intelligence-and-evaluation` 未发知乎，撤回 channels.zhihu 标记；`language-is-intelligence` 补标 zhihu: true
+- 归档：知乎回答稿 `drafts/zhihu-answers/hinton-vs-huang.md` → `posts/2026-09-29-hinton-vs-huang-zhihu/`（type: zhihu-answer）
