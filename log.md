@@ -129,3 +129,9 @@
 - 知乎实际已发 3 条：回答「黄仁勋 vs 辛顿」（229 阅读）、文章 `language-is-intelligence`（09-29，73 阅读）、文章 `the-pacified`（09-29，2 阅读）
 - 修正：`cheating-intelligence-and-evaluation` 未发知乎，撤回 channels.zhihu 标记；`language-is-intelligence` 补标 zhihu: true
 - 归档：知乎回答稿 `drafts/zhihu-answers/hinton-vs-huang.md` → `posts/2026-09-29-hinton-vs-huang-zhihu/`（type: zhihu-answer）
+
+## [2026-10-10] publish | en-post-employment-era（后就业时代英译）
+
+- Ghost 英文版发布：`https://blog.contextlm.top/en-post-employment-era/`（HTTP 200），11 张插图上传 CDN，`English` 标签挂载
+- X thread 发布完成：3 条长推（--limit 8000），首条 https://x.com/i/status/2108755921560281389
+- 实际花费 ≈ $0.415（2 条含链接 + 1 条普通长推）

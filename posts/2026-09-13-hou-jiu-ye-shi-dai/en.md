@@ -2,9 +2,12 @@
 title: "The Post-Employment Era: When AI Enlarges the Pie, What Share Falls to China?"
 slug: en-post-employment-era
 date: 2026-09-13
-status: draft
+status: published
 lang: en
 tags: [English]
+channels:
+  ghost: "https://blog.contextlm.top/en-post-employment-era/"
+  x: "https://x.com/i/status/2108755921560281389"
 ---
 
 # The Post-Employment Era: When AI Enlarges the Pie, What Share Falls to China?
