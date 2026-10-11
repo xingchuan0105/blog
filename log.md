@@ -149,3 +149,7 @@
 ## [2026-10-11] status | cheating-intelligence 知乎已发
 
 - 确认《作弊是衡量智力的唯一标准》已在知乎发布，补标 channels.zhihu: true
+
+## [2026-10-11] status | hou-jiu-ye-shi-dai 知乎已发
+
+- 确认《后就业时代》已在知乎发布，补标 channels.zhihu: true

@@ -4,6 +4,7 @@ status: "published"
 channels:
   ghost: "https://blog.contextlm.top/hou-jiu-ye-shi-dai/"
   wechat: true
+  zhihu: true
 date: 2026-09-13
 ---
 
