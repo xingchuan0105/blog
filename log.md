@@ -145,3 +145,7 @@
 - Ghost 英文版发布：`https://blog.contextlm.top/en-agent-memory-fable-5-1/`、`https://blog.contextlm.top/en-jev-model-practice-summary/`（均 HTTP 200，`English` 标签挂载，封面上传 CDN）
 - X thread 发布完成：各 2 条长推，首条 https://x.com/i/status/2109187839800078729 、 https://x.com/i/status/2109187876290544124
 - 实际花费 ≈ $0.43（2 个 thread 各 2 条）
+
+## [2026-10-11] status | cheating-intelligence 知乎已发
+
+- 确认《作弊是衡量智力的唯一标准》已在知乎发布，补标 channels.zhihu: true
