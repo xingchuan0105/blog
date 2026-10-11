@@ -2,9 +2,12 @@
 title: "What 'Memory' Does Professional Knowledge Work Need: Reading Claude Fable 5.1's System Prompt"
 slug: en-agent-memory-fable-5-1
 date: 2026-09-04
-status: draft
+status: published
 lang: en
 tags: [English]
+channels:
+  ghost: "https://blog.contextlm.top/en-agent-memory-fable-5-1/"
+  x: "https://x.com/i/status/2109187839800078729"
 ---
 
 # What "Memory" Does Professional Knowledge Work Need: Reading Claude Fable 5.1's System Prompt

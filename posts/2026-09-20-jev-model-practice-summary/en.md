@@ -2,9 +2,12 @@
 title: "The JEV Model the Content Farms Overhyped: A Practitioner's Test Report"
 slug: en-jev-model-practice-summary
 date: 2026-09-20
-status: draft
+status: published
 lang: en
 tags: [English]
+channels:
+  ghost: "https://blog.contextlm.top/en-jev-model-practice-summary/"
+  x: "https://x.com/i/status/2109187876290544124"
 ---
 
 # The JEV Model the Content Farms Overhyped: A Practitioner's Test Report

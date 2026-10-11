@@ -139,3 +139,9 @@
 ## [2026-10-10] publish | 知乎回答「AI 时代核心竞争力」
 
 - 知乎回答发布（STE 改写稿），原稿 `drafts/zhihu-answers/ai-age-core-competence.md` 归档为 `posts/2026-10-10-ai-age-core-competence-zhihu/`
+
+## [2026-10-11] publish | en-agent-memory-fable-5-1 与 en-jev-model-practice-summary
+
+- Ghost 英文版发布：`https://blog.contextlm.top/en-agent-memory-fable-5-1/`、`https://blog.contextlm.top/en-jev-model-practice-summary/`（均 HTTP 200，`English` 标签挂载，封面上传 CDN）
+- X thread 发布完成：各 2 条长推，首条 https://x.com/i/status/2109187839800078729 、 https://x.com/i/status/2109187876290544124
+- 实际花费 ≈ $0.43（2 个 thread 各 2 条）
