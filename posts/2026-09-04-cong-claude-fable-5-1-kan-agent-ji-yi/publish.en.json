@@ -1,0 +1,11 @@
+{
+  "input": "/home/chuan/blog/posts/2026-09-04-cong-claude-fable-5-1-kan-agent-ji-yi/en.md",
+  "title": "What 'Memory' Does Professional Knowledge Work Need: Reading Claude Fable 5.1's System Prompt",
+  "slug": "en-agent-memory-fable-5-1",
+  "author": "Xing Chuan",
+  "excerpt": "Claude Fable 5.1's leaked system prompt reveals where agent engineering is heading: memory as restrained context-anchoring, not omniscient persona. What memory actually solves in knowledge work is coreference resolution — and ContextOS's layered, agent-autonomous design shows how to do it without flooding the context.",
+  "blog_url": "https://blog.contextlm.top/en-agent-memory-fable-5-1/",
+  "tags": [
+    "English"
+  ]
+}

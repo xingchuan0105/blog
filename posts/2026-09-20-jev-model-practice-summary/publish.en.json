@@ -1,0 +1,12 @@
+{
+  "input": "/home/chuan/blog/posts/2026-09-20-jev-model-practice-summary/en.md",
+  "title": "The JEV Model the Content Farms Overhyped: A Practitioner's Test Report",
+  "slug": "en-jev-model-practice-summary",
+  "author": "Xing Chuan",
+  "excerpt": "I benchmarked TypeSafe's Jev judgment model and its open-source imitators on a 100k-document corpus. Verdict reranking lifted top-5 evidence coverage 3x — but small local models scored below baseline. Test data, mechanism analysis, and the capability ceiling the hype leaves out.",
+  "cover": "/home/chuan/blog/posts/2026-09-20-jev-model-practice-summary/images/00-cover-16x9.jpg",
+  "blog_url": "https://blog.contextlm.top/en-jev-model-practice-summary/",
+  "tags": [
+    "English"
+  ]
+}
