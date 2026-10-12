@@ -6,6 +6,7 @@
 
 | 标题 | 文件 | 来源 |
 |---|---|---|
+| 2026 年诺贝尔经济学奖：为宏观稳定政策补上“微观基础” | `posts/2026-10-12-nobel-econ-2026/zhihu.html` | ghost |
 | 4P是最好的营销策略么？ | `posts/2025-03-21-4pshi-zui-hao-de-ying-xiao-ce-lue-yao/zhihu.html` | ghost |
 | 重新调好小狼毫那天，我想到了“另一种 AGI” | `posts/2026-09-17-ai-custom-ime-another-agi/zhihu.html` | ghost |
 | Alexander C. Karp：硅谷的哲人王与他的“魔法水晶球” | `posts/2025-09-29-alexander-c-karp-huo-gu-de-zhe-ren-wang-yu-ta-de-mo-fa-shui-jing-qiu/zhihu.html` | ghost |

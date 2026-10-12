@@ -2,6 +2,15 @@
 
 格式：`## [YYYY-MM-DD] <op> | <对象>` —— op ∈ `ingest / publish / revise / lint / restructure`。倒序追加。
 
+## [2026-10-12] publish | nobel-econ-2026
+
+定稿《2026 年诺贝尔经济学奖：为宏观稳定政策补上“微观基础”》，`drafts/` → `posts/`。
+- 文本修订：重构概念解析（去名词卡称谓，规范经济学术语，有限使用状语）；删除开场宣读段落，紧扣宏观稳定理论脉络；英文手稿 `en.md` 完成严格副词剥离。
+- 博客双语：Ghost 中文版（`nobel-econ-2026`）与英文版（`en-nobel-econ-2026`）经 `deploy-blog-post.sh` 正式发布上线（HTTP 200），封面与插图已同步 CDN。
+- 微信公众号：经 VPS 固定出口推送草稿箱成功（Draft Media ID: `49CyWFs2Stg5aEnR2L6Lkmc9haM9qVHo3-OBfzuXEq5THxrUupPIiIdcnu5BVEhX`，`wechat-result.json` 与 `wechat.html` 已归档）。
+- X thread：基于 `en.md` 拆分 2 条长推实发成功（首条 `https://x.com/i/status/2109616926511210521`，回执已存 `x-result.json`）。
+- 知乎：生成 `zhihu.docx`（pandoc 导出，图片内嵌）与 `zhihu.html`，总目 `zhihu-index.md` 与主索引 `index.md` 同步更新登记。
+
 ## [2026-10-12] ingest | drafts/nobel-econ-2026/
 
 新稿入库：《2026 年诺贝尔经济学奖：为宏观稳定政策补上“微观基础”》。素材链：yt-dlp 拉取发布会录像（youtu.be/1Ihjr6-GSBA）→ asr-filetrans 百炼 filetrans 转写（119 句，3 说话人，`asr-filetrans/runs/yt-1Ihjr6-GSBA/`）→ 中文译稿为主体成稿，新闻导语 + 三节译稿 + 9 张名词卡（稳定化政策、滞胀、卢卡斯批判、微观基础、霍尔 1978 随机游走、菜单成本、NKPC、《Interest and Prices》、瑞典央行纪念奖）。人名已按真名校对（Ellen Moons / John Hassler / Timo Boppart，ASR 误拼已修）。主题图两张：`images/cover.png`（中文标题版）与 `images/cover-en.png`（英文标题版，供 en.md 用），均为 Fortune India 原图经百炼 qwen-image-3.0 图生图保人像构图、去 F 标与来源水印后重排标题（脚本 `/tmp/qwen_img_edit.py` 未入库）。已过 typography 自检。
