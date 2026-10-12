@@ -17,6 +17,7 @@
 | 发布/更新文章到 Ghost、公众号或 X（英文版） | [docs/publishing.md](docs/publishing.md) |
 | 写营销文、选题、口径、渠道切片 | [docs/writing-standards.md](docs/writing-standards.md) |
 | 长文定稿/翻译/润色前的编辑门禁（P0 一票否决） | [docs/editorial-gate.md](docs/editorial-gate.md) |
+| 成稿适配 X/公众号/博客/知乎的改写排版规则 | [docs/channel-adaptation.md](docs/channel-adaptation.md) |
 | 定稿前排版自检 | [docs/typography.md](docs/typography.md) |
 | 入库新文章、整理素材、维护索引 | [docs/repo-conventions.md](docs/repo-conventions.md) |
 | 查某篇文章的状态/链接/标签 | [index.md](index.md) |
