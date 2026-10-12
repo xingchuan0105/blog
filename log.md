@@ -2,6 +2,10 @@
 
 格式：`## [YYYY-MM-DD] <op> | <对象>` —— op ∈ `ingest / publish / revise / lint / restructure`。倒序追加。
 
+## [2026-10-12] ingest | drafts/nobel-econ-2026/
+
+新稿入库：《2026 年诺贝尔经济学奖：为宏观稳定政策补上“微观基础”》。素材链：yt-dlp 拉取发布会录像（youtu.be/1Ihjr6-GSBA）→ asr-filetrans 百炼 filetrans 转写（119 句，3 说话人，`asr-filetrans/runs/yt-1Ihjr6-GSBA/`）→ 中文译稿为主体成稿，新闻导语 + 三节译稿 + 9 张名词卡（稳定化政策、滞胀、卢卡斯批判、微观基础、霍尔 1978 随机游走、菜单成本、NKPC、《Interest and Prices》、瑞典央行纪念奖）。人名已按真名校对（Ellen Moons / John Hassler / Timo Boppart，ASR 误拼已修）。主题图两张：`images/cover.png`（中文标题版）与 `images/cover-en.png`（英文标题版，供 en.md 用），均为 Fortune India 原图经百炼 qwen-image-3.0 图生图保人像构图、去 F 标与来源水印后重排标题（脚本 `/tmp/qwen_img_edit.py` 未入库）。已过 typography 自检。
+
 ## [2026-09-28] publish | the-pacified
 
 定稿《先是生产者，再是消费者，最后是"被安抚者"：AI 时代人的三次退场》，`drafts/` → `posts/`（大纲与生图提示词收 `variants/`）。配图 7 张由百炼 qwen-image-3.0 生成（cover + 六节题图，`image-prompts.md` 清单），封面裁 16:9 Ghost / 2.35:1 公众号。Ghost 已正式发布：`https://blog.contextlm.top/the-pacified/`（HTTP 200）。公众号经 VPS 固定出口推送草稿箱成功，7 张正文图已传微信图床，`wechat-result.json` 已回存，群发待人工点。`index.md` 总目已更新。
@@ -153,3 +157,8 @@
 ## [2026-10-11] status | hou-jiu-ye-shi-dai 知乎已发
 
 - 确认《后就业时代》已在知乎发布，补标 channels.zhihu: true
+
+## [2026-10-11] docs | 新增编辑门禁 editorial-gate.md
+
+- 语料短板评估（15 条）落成四组门禁：结构 S1–S5、文体 L1–L5、论证 A1–A4、读者 R1–R4
+- P0 一票否决 6 条、P1 应改 8 条、P2 建议 3 条；含可机检命令表，供后续写 lint
