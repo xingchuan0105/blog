@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <style>
+      .bg { fill: #FAF8F5; }
+      .grid { stroke: #E6E1D8; stroke-width: 1; }
+      .kicker { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #D9482B; letter-spacing: 2px; }
+      .title { font: 700 28px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .subtitle { font: 400 15px 'Noto Sans CJK SC', sans-serif; fill: #4B5563; }
+      .card { fill: #FFFFFF; stroke: #111827; stroke-width: 2; }
+      .row { fill: #F4F1EA; stroke: #DDD6CA; stroke-width: 1; }
+      .row-red { fill: #FEF2EE; stroke: #D9482B; stroke-width: 1.5; }
+      .mname { font: 700 15px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .msub { font: 400 13px 'Noto Sans CJK SC', sans-serif; fill: #6B7280; }
+      .val { font: 700 15px 'Noto Sans Mono CJK SC', monospace; fill: #111827; }
+      .val-red { font: 700 15px 'Noto Sans Mono CJK SC', monospace; fill: #B9381F; }
+      .val-teal { font: 700 15px 'Noto Sans Mono CJK SC', monospace; fill: #047857; }
+      .bar-teal { fill: #059669; }
+      .bar-trad { fill: #6B7280; }
+      .bar-hyb { fill: #9CA3AF; }
+      .bar-red { fill: #D9482B; }
+      .lat-pill { fill: #111827; }
+      .lat-txt { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #FAF8F5; }
+      .muted { font: 400 13px 'Noto Sans CJK SC', sans-serif; fill: #6B7280; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="680"/>
+  <line class="grid" x1="48" y1="118" x2="1152" y2="118"/>
+
+  <text class="kicker" x="48" y="48">LOCAL SMALL MODELS VS JEV · SAME CORPUS, SAME CANDIDATE POOL</text>
+  <text class="title" x="48" y="86">开源小裁判平替实测：未经微调全部低于未重排基线（23.6%）</text>
+  <text class="subtitle" x="48" y="106">Laya（421M）被 512 词元窗口截断正文；Qwen3.5-4B 放宽到 768 词元仍退化为浅层关键词匹配</text>
+
+  <rect class="card" x="48" y="140" width="1104" height="482" rx="4"/>
+
+  <text class="kicker" x="76" y="172" style="fill:#6B7280;">模型 / 方案</text>
+  <text class="kicker" x="348" y="172" style="fill:#6B7280;">前 100 名证据命中率（虚线 = 23.6% 基线）</text>
+  <text class="kicker" x="780" y="172" style="fill:#6B7280;">单题耗时</text>
+  <text class="kicker" x="898" y="172" style="fill:#6B7280;">核心归因</text>
+  <line class="grid" x1="68" y1="184" x2="1132" y2="184"/>
+
+  <!-- Row 1: Jev -->
+  <rect class="row" x="68" y="200" width="1064" height="70" rx="3" style="fill:#ECFDF5;stroke:#059669;"/>
+  <text class="mname" x="84" y="230" style="fill:#047857;">Jev 判定重排</text>
+  <text class="msub" x="84" y="252">TypeSafe 证据裁决</text>
+  <rect class="bar-teal" x="348" y="220" width="301" height="28" rx="2"/>
+  <text class="val-teal" x="659" y="240">33.4%</text>
+  <rect class="lat-pill" x="780" y="220" width="88" height="28" rx="3"/>
+  <text class="lat-txt" x="799" y="239">~28 秒</text>
+  <text class="msub" x="898" y="239" style="fill:#047857;font-weight:700;">稳定识别事实证据（+9.8 pp）</text>
+
+  <!-- Row 2: Traditional Reranker -->
+  <rect class="row" x="68" y="280" width="1064" height="70" rx="3"/>
+  <text class="mname" x="84" y="310">传统重排序模型</text>
+  <text class="msub" x="84" y="332">Cross-Encoder</text>
+  <rect class="bar-trad" x="348" y="300" width="241" height="28" rx="2"/>
+  <text class="val" x="599" y="320">26.8%</text>
+  <rect class="lat-pill" x="780" y="300" width="88" height="28" rx="3" style="fill:#4B5563;"/>
+  <text class="lat-txt" x="803" y="319">~8 秒</text>
+  <text class="msub" x="898" y="319">沿原有相似度微调，提升有限</text>
+
+  <!-- Row 3: Hybrid Baseline -->
+  <rect class="row" x="68" y="360" width="1064" height="66" rx="3"/>
+  <text class="mname" x="84" y="390">传统混合初筛</text>
+  <text class="msub" x="84" y="410">未重排基线对照</text>
+  <rect class="bar-hyb" x="348" y="380" width="212" height="26" rx="2"/>
+  <text class="val" x="570" y="399">23.6%（基线）</text>
+  <text class="val" x="816" y="399">—</text>
+  <text class="msub" x="898" y="399">重排正负收益分水岭</text>
+
+  <!-- Row 4: Laya 421M -->
+  <rect class="row-red" x="68" y="436" width="1064" height="74" rx="3"/>
+  <text class="mname" x="84" y="466" style="fill:#991B1B;">Laya (421M)</text>
+  <text class="msub" x="84" y="488">ModernBERT 本地模型</text>
+  <rect class="bar-red" x="348" y="458" width="173" height="28" rx="2"/>
+  <text class="val-red" x="531" y="478">19.2% (-4.4 pp)</text>
+  <rect class="lat-pill" x="780" y="458" width="88" height="28" rx="3" style="fill:#B9381F;"/>
+  <text class="lat-txt" x="799" y="477">~96 秒</text>
+  <text class="msub" x="898" y="468" style="fill:#991B1B;">512 词元硬截断（正文仅留 ~320）</text>
+  <text class="msub" x="898" y="490">长文档超越部分被物理丢弃</text>
+
+  <!-- Row 5: Qwen3.5-4B -->
+  <rect class="row-red" x="68" y="520" width="1064" height="76" rx="3"/>
+  <text class="mname" x="84" y="550" style="fill:#991B1B;">Qwen3.5-4B 分类头</text>
+  <text class="msub" x="84" y="572">768 词元放宽窗口无截断</text>
+  <rect class="bar-red" x="348" y="544" width="156" height="28" rx="2"/>
+  <text class="val-red" x="514" y="564">17.3% (-6.3 pp)</text>
+  <rect class="lat-pill" x="780" y="544" width="88" height="28" rx="3" style="fill:#991B1B;"/>
+  <text class="lat-txt" x="794" y="563">~170 秒</text>
+  <text class="msub" x="898" y="554" style="fill:#991B1B;">零样本退化为“提到赛车就算相关”</text>
+  <text class="msub" x="898" y="576">量化+本地算子拖慢耗时 6 倍</text>
+
+  <!-- Baseline dashed line drawn across rows, masked cleanly behind shorter-bar value labels -->
+  <line x1="560" y1="194" x2="560" y2="602" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 4" stroke-opacity="0.45"/>
+  <rect x="527" y="458" width="144" height="28" fill="#FEF2EE"/>
+  <text class="val-red" x="531" y="478">19.2% (-4.4 pp)</text>
+  <rect x="510" y="544" width="144" height="28" fill="#FEF2EE"/>
+  <text class="val-red" x="514" y="564">17.3% (-6.3 pp)</text>
+
+  <text class="muted" x="48" y="654">工程结论：小模型演进路径是用大模型高质量标注数据作专项微调蒸馏，而非零样本直接平替。</text>
+</svg>

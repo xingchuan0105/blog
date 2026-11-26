@@ -1,0 +1,5 @@
+file '/home/chuan/blog/posts/2026-11-13-distill-coworkers-cyber-fortune-telling/video/audio/_padded/seg_00.wav'
+file '/home/chuan/blog/posts/2026-11-13-distill-coworkers-cyber-fortune-telling/video/audio/_padded/seg_01.wav'
+file '/home/chuan/blog/posts/2026-11-13-distill-coworkers-cyber-fortune-telling/video/audio/_padded/seg_02.wav'
+file '/home/chuan/blog/posts/2026-11-13-distill-coworkers-cyber-fortune-telling/video/audio/_padded/seg_03.wav'
+file '/home/chuan/blog/posts/2026-11-13-distill-coworkers-cyber-fortune-telling/video/audio/_padded/seg_04.wav'

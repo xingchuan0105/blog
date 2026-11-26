@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <style>
+      .bg { fill: #FAF8F5; }
+      .grid { stroke: #E6E1D8; stroke-width: 1; }
+      .kicker { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #D9482B; letter-spacing: 2px; }
+      .title { font: 700 28px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .subtitle { font: 400 15px 'Noto Sans CJK SC', sans-serif; fill: #4B5563; }
+      .card { fill: #FFFFFF; stroke: #111827; stroke-width: 2; }
+      .card-side { fill: #FFFFFF; stroke: #9CA3AF; stroke-width: 2; }
+      .ctitle { font: 700 19px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .grp { font: 700 16px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .lbl { font: 500 13px 'Noto Sans CJK SC', sans-serif; fill: #4B5563; }
+      .lbl-bold { font: 700 13px 'Noto Sans CJK SC', sans-serif; fill: #047857; }
+      .val { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #374151; }
+      .val-jev { font: 700 14px 'Noto Sans Mono CJK SC', monospace; fill: #047857; }
+      .bar-hyb { fill: #D1CBC0; }
+      .bar-trad { fill: #6B7280; }
+      .bar-jev { fill: #059669; }
+      .bar-ceil { fill: #374151; }
+      .box { fill: #F4F1EA; stroke: #D1CBC0; stroke-width: 1.5; }
+      .box-dark { fill: #111827; }
+      .box-red { fill: #FEF2EE; stroke: #D9482B; stroke-width: 1.5; }
+      .head { font: 700 15px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .body { font: 400 13.5px 'Noto Sans CJK SC', sans-serif; fill: #374151; }
+      .muted { font: 400 13px 'Noto Sans CJK SC', sans-serif; fill: #6B7280; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="680"/>
+  <line class="grid" x1="48" y1="118" x2="1152" y2="118"/>
+
+  <text class="kicker" x="48" y="48">100,000 WIKIPEDIA CORPUS · MULTI-CONSTRAINT FACTUAL QUERIES</text>
+  <text class="title" x="48" y="86">Evidence Coverage: Traditional Reranker vs. Jev Verdict Rerank</text>
+  <text class="subtitle" x="48" y="106">Reranking 200 recalled candidates: top-5 coverage nearly tripled; top-100 rose 42% relative</text>
+
+  <!-- Left Chart Card -->
+  <rect class="card" x="48" y="140" width="714" height="486" rx="4"/>
+  <text class="ctitle" x="76" y="176">Evidence Hit Rate by Rank Cutoff (%)</text>
+
+  <rect class="bar-hyb" x="76" y="196" width="14" height="14" rx="2"/>
+  <text class="lbl" x="96" y="208">Hybrid Recall</text>
+  <rect class="bar-trad" x="206" y="196" width="14" height="14" rx="2"/>
+  <text class="lbl" x="226" y="208">Traditional Reranker</text>
+  <rect class="bar-jev" x="378" y="196" width="14" height="14" rx="2"/>
+  <text class="lbl-bold" x="398" y="208">Jev Verdict Rerank</text>
+  <line class="grid" x1="76" y1="224" x2="732" y2="224"/>
+
+  <line class="grid" x1="214" y1="234" x2="214" y2="594"/>
+  <line class="grid" x1="354" y1="234" x2="354" y2="594" style="stroke-dasharray:4 4;"/>
+  <line class="grid" x1="494" y1="234" x2="494" y2="594" style="stroke-dasharray:4 4;"/>
+  <line class="grid" x1="634" y1="234" x2="634" y2="594" style="stroke-dasharray:4 4;"/>
+  <text class="muted" x="208" y="610">0%</text>
+  <text class="muted" x="342" y="610">20%</text>
+  <text class="muted" x="482" y="610">40%</text>
+  <text class="muted" x="622" y="610">60%</text>
+
+  <!-- Top 5 -->
+  <text class="grp" x="76" y="256">Top 5</text>
+  <text class="lbl" x="76" y="276">Hybrid</text>
+  <rect class="bar-hyb" x="214" y="264" width="36" height="16" rx="2"/>
+  <text class="val" x="258" y="277">5.2%</text>
+  <text class="lbl" x="76" y="298">Traditional</text>
+  <rect class="bar-trad" x="214" y="286" width="39" height="16" rx="2"/>
+  <text class="val" x="261" y="299">5.5%</text>
+  <text class="lbl-bold" x="76" y="320">Jev Verdict</text>
+  <rect class="bar-jev" x="214" y="308" width="106" height="16" rx="2"/>
+  <text class="val-jev" x="328" y="321">15.1% (~2.9x)</text>
+
+  <!-- Top 10 -->
+  <text class="grp" x="76" y="356">Top 10</text>
+  <text class="lbl" x="76" y="376">Hybrid</text>
+  <rect class="bar-hyb" x="214" y="364" width="55" height="16" rx="2"/>
+  <text class="val" x="277" y="377">7.8%</text>
+  <text class="lbl" x="76" y="398">Traditional</text>
+  <rect class="bar-trad" x="214" y="386" width="63" height="16" rx="2"/>
+  <text class="val" x="285" y="399">9.0%</text>
+  <text class="lbl-bold" x="76" y="420">Jev Verdict</text>
+  <rect class="bar-jev" x="214" y="408" width="153" height="16" rx="2"/>
+  <text class="val-jev" x="375" y="421">21.9%</text>
+
+  <!-- Top 100 -->
+  <text class="grp" x="76" y="456">Top 100</text>
+  <text class="lbl" x="76" y="476">Hybrid</text>
+  <rect class="bar-hyb" x="214" y="464" width="165" height="16" rx="2"/>
+  <text class="val" x="387" y="477">23.6%</text>
+  <text class="lbl" x="76" y="498">Traditional</text>
+  <rect class="bar-trad" x="214" y="486" width="188" height="16" rx="2"/>
+  <text class="val" x="410" y="499">26.8%</text>
+  <text class="lbl-bold" x="76" y="520">Jev Verdict</text>
+  <rect class="bar-jev" x="214" y="508" width="234" height="16" rx="2"/>
+  <text class="val-jev" x="456" y="521">33.4% (+42% rel.)</text>
+
+  <!-- Top 1000 -->
+  <text class="grp" x="76" y="556">Top 1,000 Pool</text>
+  <text class="lbl" x="76" y="578">All Methods</text>
+  <rect class="bar-ceil" x="214" y="566" width="355" height="18" rx="2"/>
+  <text class="val" x="577" y="580">50.7% (pool ceiling)</text>
+
+  <!-- Right Card -->
+  <rect class="card-side" x="786" y="140" width="366" height="486" rx="4"/>
+  <text class="kicker" x="812" y="174">MECHANISM &amp; E2E PROOF</text>
+  <text class="ctitle" x="812" y="204">Why Similarity Rerank Stalls</text>
+
+  <rect class="box-red" x="812" y="224" width="314" height="84" rx="3"/>
+  <text class="head" x="828" y="250" style="fill:#991B1B;">1. Saturation + Constraint Dilution</text>
+  <text class="body" x="828" y="274">Top-100 cosine scores jam in 0.55–0.67;</text>
+  <text class="body" x="828" y="296">dry race tables sink behind long essays</text>
+
+  <rect class="box" x="812" y="324" width="314" height="148" rx="3" style="stroke:#059669;"/>
+  <text class="head" x="828" y="350" style="fill:#047857;">2. Agent Solves 2020 Portuguese GP</text>
+  <text class="body" x="828" y="376">• 40+ prior agent versions all failed</text>
+  <text class="body" x="828" y="400">• Jev lifted race results table to rank 16</text>
+  <text class="body" x="828" y="422">• Deep agent read table on step 7 &amp; checked</text>
+  <text class="body" x="828" y="446">  P12 had zero career GP wins -&gt; solved</text>
+
+  <rect class="box-dark" x="812" y="488" width="314" height="114" rx="3"/>
+  <text class="kicker" x="828" y="514" style="fill:#34D399;">COST GUARD · SKIP RULE</text>
+  <text class="head" x="828" y="542" style="fill:#FFFFFF;">Top Candidate Similarity &lt; 0.61</text>
+  <text class="body" x="828" y="568" style="fill:#D1D5DB;">Pool almost never holds true evidence:</text>
+  <text class="body" x="828" y="588" style="fill:#D1D5DB;">skip the rerank pass and save compute</text>
+
+  <text class="muted" x="48" y="656">Blind spots: upstream supply dependence · ~15% direction flips on asymmetric relations · strict criterion sensitivity.</text>
+</svg>

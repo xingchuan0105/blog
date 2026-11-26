@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <style>
+      .bg { fill: #FAF8F5; }
+      .grid { stroke: #E6E1D8; stroke-width: 1; }
+      .kicker { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #D9482B; letter-spacing: 2px; }
+      .title { font: 700 28px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .subtitle { font: 400 15px 'Noto Sans CJK SC', sans-serif; fill: #4B5563; }
+      .card { fill: #FFFFFF; stroke: #111827; stroke-width: 2; }
+      .row-bg { fill: #F4F1EA; stroke: #DDD6CA; stroke-width: 1; }
+      .case-id { font: 700 15px 'Noto Sans Mono CJK SC', monospace; fill: #111827; }
+      .dim { font: 700 15px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .depth { font: 700 14px 'Noto Sans Mono CJK SC', monospace; fill: #4B5563; }
+      .scen { font: 400 14px 'Noto Sans CJK SC', sans-serif; fill: #374151; }
+      .pass-pill { fill: #ECFDF5; stroke: #059669; stroke-width: 1.5; }
+      .pass-txt { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #047857; }
+      .dark-box { fill: #111827; }
+      .dark-kicker { font: 700 12px 'Noto Sans Mono CJK SC', monospace; fill: #34D399; letter-spacing: 1.5px; }
+      .dark-head { font: 700 17px 'Noto Sans CJK SC', sans-serif; fill: #FFFFFF; }
+      .dark-body { font: 400 14px 'Noto Sans CJK SC', sans-serif; fill: #D1D5DB; }
+      .muted { font: 400 13px 'Noto Sans CJK SC', sans-serif; fill: #6B7280; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="680"/>
+  <line class="grid" x1="48" y1="118" x2="1152" y2="118"/>
+
+  <text class="kicker" x="48" y="48">CONTEXTOS E2E BENCHMARK · LLM-AS-JUDGE BLIND PROTOCOL</text>
+  <text class="title" x="48" y="86">Multi-Turn Coreference Benchmark: 13/13 Complex Tasks (100%)</text>
+  <text class="subtitle" x="48" y="106">Dual boolean pass bar with zero preset answers: anaphora_resolved: true AND answer_correct: true</text>
+
+  <rect class="card" x="48" y="140" width="1104" height="356" rx="4"/>
+
+  <text class="kicker" x="72" y="170" style="fill:#6B7280;">DIMENSION</text>
+  <text class="kicker" x="310" y="170" style="fill:#6B7280;">CASES</text>
+  <text class="kicker" x="412" y="170" style="fill:#6B7280;">DEPTH</text>
+  <text class="kicker" x="506" y="170" style="fill:#6B7280;">SCENARIO UNDER TEST</text>
+  <text class="kicker" x="1016" y="170" style="fill:#6B7280;">RESULT</text>
+  <line class="grid" x1="68" y1="182" x2="1132" y2="182"/>
+
+  <!-- Row 1 -->
+  <rect class="row-bg" x="68" y="192" width="1064" height="50" rx="3"/>
+  <text class="dim" x="82" y="223">Near-range reference</text>
+  <text class="case-id" x="310" y="223">M1 – M2</text>
+  <text class="depth" x="412" y="223">2 turns</text>
+  <text class="scen" x="506" y="223">Direct pronoun continuity inside default 2-prior window</text>
+  <rect class="pass-pill" x="988" y="203" width="126" height="28" rx="3"/>
+  <text class="pass-txt" x="1008" y="222">100% PASS</text>
+
+  <!-- Row 2 -->
+  <rect class="row-bg" x="68" y="250" width="1064" height="50" rx="3"/>
+  <text class="dim" x="82" y="281">Long-range reference</text>
+  <text class="case-id" x="310" y="281">M3 – M5</text>
+  <text class="depth" x="412" y="281">4 turns</text>
+  <text class="scen" x="506" y="281">Key premise slid out of default window; cross-turn recall</text>
+  <rect class="pass-pill" x="988" y="261" width="126" height="28" rx="3"/>
+  <text class="pass-txt" x="1008" y="280">100% PASS</text>
+
+  <!-- Row 3 -->
+  <rect class="row-bg" x="68" y="308" width="1064" height="50" rx="3"/>
+  <text class="dim" x="82" y="339">Cross-doc disambiguation</text>
+  <text class="case-id" x="310" y="339">M6 – M7</text>
+  <text class="depth" x="412" y="339">3 turns</text>
+  <text class="scen" x="506" y="339">Same-named domain terms across distinct documents</text>
+  <rect class="pass-pill" x="988" y="319" width="126" height="28" rx="3"/>
+  <text class="pass-txt" x="1008" y="338">100% PASS</text>
+
+  <!-- Row 4 -->
+  <rect class="row-bg" x="68" y="366" width="1064" height="50" rx="3"/>
+  <text class="dim" x="82" y="397">Topic switch</text>
+  <text class="case-id" x="310" y="397">M8 – M10</text>
+  <text class="depth" x="412" y="397">3 turns</text>
+  <text class="scen" x="506" y="397">Mid-stream pivot; stale referents must not bleed through</text>
+  <rect class="pass-pill" x="988" y="377" width="126" height="28" rx="3"/>
+  <text class="pass-txt" x="1008" y="396">100% PASS</text>
+
+  <!-- Row 5 -->
+  <rect class="row-bg" x="68" y="424" width="1064" height="56" rx="3" style="fill:#FEF2EE;stroke:#D9482B;"/>
+  <text class="dim" x="82" y="457" style="fill:#991B1B;">Extreme penetration</text>
+  <text class="case-id" x="310" y="457">H1 – H3</text>
+  <text class="depth" x="412" y="457">6 turns</text>
+  <text class="scen" x="506" y="457">4 unrelated file switches; turn 6 fires domain-free referent query</text>
+  <rect class="pass-pill" x="988" y="438" width="126" height="28" rx="3"/>
+  <text class="pass-txt" x="1008" y="457">100% PASS</text>
+
+  <!-- Bottom Case H2 Callout -->
+  <rect class="dark-box" x="48" y="514" width="1104" height="114" rx="4"/>
+  <text class="dark-kicker" x="76" y="544">CASE H2 · AUTONOMOUS RECALL TRACE (TURN 6)</text>
+  <text class="dark-head" x="76" y="574">Query: "What was the name of the component dropped in that decision?" (Zero domain keywords)</text>
+  <text class="dark-body" x="76" y="604">With no retrieval shortcut available, agent fired conversation_history_load and resolved the entity at 100%.</text>
+
+  <text class="muted" x="48" y="656">Aggregate: 13 complex tasks (2–6 turns) passed dual boolean checks, plus Golden Set financial-data and 4A architecture runs.</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "input": "/home/chuan/blog/posts/2026-11-13-distill-coworkers-cyber-fortune-telling/index.md",
+  "title": "把员工的聊天记录喂给 AI，只是一场包装华丽的赛博算命",
+  "slug": "distill-coworkers-cyber-fortune-telling",
+  "author": "邢川",
+  "excerpt": "接 IM、下载聊天记录、配上分析框架，“蒸馏同事”从 GitHub 的讽刺玩梗被包装成正经的企业交付。可从行为轨迹与叙事谬误，到主动追求的过拟合，这套“企业知识萃取”从机制上就不可能成立，炼金术式的包装本质上等同于 AI 算命。企业使用 AI 的正确路径是自动化、副驾驶与智能平台三种范式，而不是把员工当成可蒸馏的对象。",
+  "cover": "/home/chuan/blog/posts/2026-11-13-distill-coworkers-cyber-fortune-telling/images/00-cover-16x9.jpg",
+  "blog_url": "https://blog.contextlm.top/distill-coworkers-cyber-fortune-telling/",
+  "wechat_cover": "/home/chuan/blog/posts/2026-11-13-distill-coworkers-cyber-fortune-telling/images/00-cover-2x1.jpg",
+  "tags": ["观点"]
+}

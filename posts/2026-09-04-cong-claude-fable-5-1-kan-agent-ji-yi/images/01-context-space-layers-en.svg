@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <style>
+      .bg { fill: #FAF8F5; }
+      .grid { stroke: #E6E1D8; stroke-width: 1; }
+      .kicker { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #D9482B; letter-spacing: 2px; }
+      .title { font: 700 28px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .subtitle { font: 400 15px 'Noto Sans CJK SC', sans-serif; fill: #4B5563; }
+      .card { fill: #FFFFFF; stroke: #111827; stroke-width: 2; }
+      .card-muted { fill: #FFFFFF; stroke: #9CA3AF; stroke-width: 2; }
+      .badge-teal { fill: #ECFDF5; stroke: #059669; stroke-width: 1.5; }
+      .badge-red { fill: #FEF2EE; stroke: #D9482B; stroke-width: 1.5; }
+      .btxt-teal { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #047857; }
+      .btxt-red { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #B9381F; }
+      .ctitle { font: 700 20px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .box { fill: #F4F1EA; stroke: #D1CBC0; stroke-width: 1.5; }
+      .box-dark { fill: #111827; }
+      .box-red { fill: #FEF2EE; stroke: #D9482B; stroke-width: 1.5; }
+      .mono { font: 700 14px 'Noto Sans Mono CJK SC', monospace; fill: #111827; }
+      .mono-white { font: 700 14px 'Noto Sans Mono CJK SC', monospace; fill: #FAF8F5; }
+      .head { font: 700 16px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .body { font: 400 14px 'Noto Sans CJK SC', sans-serif; fill: #374151; }
+      .body-white { font: 400 14px 'Noto Sans CJK SC', sans-serif; fill: #D1D5DB; }
+      .arr { stroke: #059669; stroke-width: 2.2; fill: none; }
+      .arr-dark { stroke: #111827; stroke-width: 2.2; fill: none; }
+      .muted { font: 400 13px 'Noto Sans CJK SC', sans-serif; fill: #6B7280; }
+    </style>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="680"/>
+  <line class="grid" x1="48" y1="118" x2="1152" y2="118"/>
+
+  <text class="kicker" x="48" y="48">CONTEXTOS MEMORY ARCHITECTURE · COREFERENCE &amp; LEAN CONTEXT</text>
+  <text class="title" x="48" y="86">ContextOS Space Layers: Physical Isolation &amp; Autonomous Recall</text>
+  <text class="subtitle" x="48" y="106">Persistent docscope anchors in Workspace; lean 2–3 turn Session window with on-demand history pull</text>
+
+  <!-- Left Card -->
+  <rect class="card" x="48" y="144" width="632" height="476" rx="4"/>
+  <rect class="badge-teal" x="76" y="170" width="296" height="28" rx="3"/>
+  <text class="btxt-teal" x="88" y="189">CONTEXTOS · PHYSICAL ISOLATION &amp; PULL</text>
+  <text class="ctitle" x="76" y="228">Macro Separation + Micro Precision</text>
+
+  <!-- Layer 1 -->
+  <rect class="box-dark" x="76" y="246" width="576" height="92" rx="3"/>
+  <text class="mono-white" x="96" y="274">LAYER 1 · [Workspace] Persistent Assets &amp; Docscope</text>
+  <text class="body-white" x="96" y="300">Long-lived project files, domain rules, and metadata boundaries</text>
+  <text class="body-white" x="96" y="322">Acts as primary coreference resolver before any history lookup runs</text>
+
+  <line class="arr-dark" x1="364" y1="338" x2="364" y2="364" marker-end="url(#arrD)"/>
+
+  <!-- Layer 2 -->
+  <rect class="box" x="76" y="368" width="576" height="92" rx="3"/>
+  <text class="mono" x="96" y="396">LAYER 2 · [Session] Task-Scoped Light Window</text>
+  <text class="body" x="96" y="422">Tasks run isolated in separate sessions; default injects last 2–3 turns</text>
+  <text class="body" x="96" y="444">ADR-0010: Removed server regex rewrites; LLM resolves pronouns in-loop</text>
+
+  <line class="arr" x1="220" y1="460" x2="220" y2="492" marker-end="url(#arrT)"/>
+  <line class="arr-dark" x1="508" y1="460" x2="508" y2="492" marker-end="url(#arrD)"/>
+
+  <rect class="box" x="76" y="496" width="276" height="98" rx="3" style="stroke:#059669;"/>
+  <text class="head" x="94" y="524" style="fill:#047857;">Open Referent -&gt; Auto Pull</text>
+  <text class="body" x="94" y="550">Agent fires conversation_history_load</text>
+  <text class="body" x="94" y="574">Anchors entity first, then runs retrieval</text>
+
+  <rect class="box" x="376" y="496" width="276" height="98" rx="3"/>
+  <text class="head" x="394" y="524">Voice &amp; Tone -&gt; On Demand</text>
+  <text class="body" x="394" y="550">Layer 3 Profile + Writing Style Library</text>
+  <text class="body" x="394" y="574">Selects register per team or workflow</text>
+
+  <!-- Right Card -->
+  <rect class="card-muted" x="708" y="144" width="444" height="476" rx="4"/>
+  <rect class="badge-red" x="736" y="170" width="278" height="28" rx="3"/>
+  <text class="btxt-red" x="748" y="189">ANTI-PATTERN · TOTAL RECALL TRAP</text>
+  <text class="ctitle" x="736" y="228">Why Total Recall Fails in Practice</text>
+
+  <rect class="box-red" x="736" y="246" width="388" height="62" rx="3"/>
+  <text class="head" x="754" y="272" style="fill:#991B1B;">1. Attention Dilution</text>
+  <text class="body" x="754" y="294">Stale slabs crowd out active evidence in attention</text>
+
+  <rect class="box-red" x="736" y="320" width="388" height="62" rx="3"/>
+  <text class="head" x="754" y="346" style="fill:#991B1B;">2. Stale Claims</text>
+  <text class="body" x="754" y="368">Overturned hypotheses trigger quiet hallucinations</text>
+
+  <rect class="box-red" x="736" y="394" width="388" height="62" rx="3"/>
+  <text class="head" x="754" y="420" style="fill:#991B1B;">3. Token Cost &amp; TTFT Lag</text>
+  <text class="body" x="754" y="442">Bloated prompts hike cost and time-to-first-token</text>
+
+  <rect class="box" x="736" y="472" width="388" height="122" rx="3" style="stroke:#111827;"/>
+  <text class="mono" x="754" y="498">TRACKED SIGNALS · 3 CLASSES IN SCOPE</text>
+  <text class="body" x="754" y="526">1. Coreference: pronoun target in live turn</text>
+  <text class="body" x="754" y="550">2. Settled Conclusions: confirmed verdicts</text>
+  <text class="body" x="754" y="574">3. User Knowledge: voice &amp; domain constraints</text>
+
+  <text class="muted" x="48" y="652">Design stance: not an omniscient persona, but quiet context anchoring that preserves thinking flow.</text>
+</svg>

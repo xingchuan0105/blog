@@ -1,118 +1,105 @@
-# 发布链路手册（已跑通路径）
+# 发布链路手册（五平台连通 + 归档底座）
 
-四条发布通道：**Ghost 博客**（blog.contextlm.top，主阵地）、**微信公众号**（草稿箱）、Ghost Admin API（仅草稿）、**X thread**（英文版全文）。
+当前主分发链路覆盖 **Substack（英文）**、**CSDN / 掘金 / Linux.do（中文图文）**、**B站（无露脸无配音视觉短片）**，同时保留 **Ghost（`blog.contextlm.top`）** 作为全网档案母库与图床 CDN 来源。
 
-## 凭据位置（只记位置，不记值）
+## 凭据与登录态位置（硬规则：密钥不落库）
 
-| 凭据 | 位置 |
-|---|---|
-| VPS SSH（`VPS_MAIN_HOST/USER/PASSWORD`） | `context-osv6/avrag-rs/.env` |
-| 公众号（`WECHAT_APP_ID/APP_SECRET`） | 同上 |
-| X API（`X_API_KEY/X_API_SECRET/X_ACCESS_TOKEN/X_ACCESS_TOKEN_SECRET`） | 同上 |
-| Ghost Admin API key（`GHOST_ADMIN_API_KEY`，`id:secret`） | `contextlm-marketing/.env` |
-| Ghost 后台账号 | `admin@contextlm.com`（2026-05-24 重置过弱密码，登录后先确认/修改；VPS docker-compose 里 `security__staffDeviceVerification=false` 免设备验证） |
+| 平台 / 服务 | 鉴权方式 | 凭据/会话位置 |
+|---|---|---|
+| **Substack / CSDN / 掘金 / B站** | Windows 真实浏览器会话复用 | `ego`（`~/.local/bin/ego`，需 Windows 侧 `ego lite` 运行且已登录各平台） |
+| **Linux.do** | 方式一：Discourse API；方式二：`ego` 会话 | API Key 存环境变量或 `~/.config/blog-publish.env`（`LINUXDO_API_KEY`、`LINUXDO_API_USERNAME`）；无 Key 走 `ego` |
+| **Ghost（档案母库 & 图床 CDN）** | VPS SSH 直写 SQLite + scp 图片 | `context-osv6/avrag-rs/.env`（`VPS_MAIN_HOST/USER/PASSWORD`） |
+| **公众号 / X（降级辅线）** | API 凭据 | `context-osv6/avrag-rs/.env` |
 
-后台入口：`https://blog.contextlm.top/ghost/`。
+开工前先验证浏览器桥接：
+```bash
+ego check
+```
 
-## 通道 A：Ghost 正式发布（首选，已验证）
+---
+
+## 第一步：生成多平台适配稿（`scripts/adapt_post.py`）
+
+先将母稿归档为 `posts/<YYYY-MM-DD>-<slug>/`（若先推 Ghost 上线，可自动获取 `https://blog.contextlm.top/content/images/...` 永久 HTTPS 图片地址，彻底避免 CSDN/掘金本地图裂开）。
+
+```bash
+cd /home/chuan/blog
+python3 scripts/adapt_post.py --post posts/<YYYY-MM-DD>-<slug>
+```
+
+脚本自动产出 `posts/<dir>/exports/` 下 4 份成稿：
+- `substack.md`（取 `en.md`，自动校验表格兼容并附 Notes 短切片模板）
+- `csdn.md`（取 `index.md`，自动剥离公众号残留话术，重写图片为 CDN HTTPS 地址，追加文末规范参考区）
+- `juejin.md`（取 `index.md`，保留代码块与工程结构，重写 CDN 图片地址并附标签建议）
+- `linuxdo.md`（取 `index.md`，转为 Discourse 紧凑论坛结构：一句话结论 + 对比表 + 局限声明）
+
+可选参数：`--channel substack|csdn|juejin|linuxdo` 单通道导出；`--cdn-month YYYY/MM` 指定 Ghost CDN 路径（默认读取 `publish.json` 或按文章日期 `YYYY/MM` 推算）。
+
+---
+
+## 第二步：推送到各平台草稿箱 / 编辑器
+
+### 通道 1：Substack（英文主阵地）
+```bash
+node /home/chuan/blog/scripts/ego_publish.mjs --channel substack --post /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>
+```
+- 行为：通过 `ego` 打开 Substack 创作者后台新建草稿页（使用 `.substack.com` 原生域），检测登录态，注入英文标题与正文，触发保存草稿，在点击最终“Publish / Send email”前暂停并截图交由人确认。
+
+### 通道 2：CSDN（中文搜索底座）
+```bash
+node /home/chuan/blog/scripts/ego_publish.mjs --channel csdn --post /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>
+```
+- 行为：打开 `mp.csdn.net/mp_blog/creation/editor` Markdown 编辑器，填入搜索优化标题与 `exports/csdn.md` 正文，点击“保存草稿”。人审封面/分类/标签后点击发布。
+
+### 通道 3：掘金（中文开发者社区）
+```bash
+node /home/chuan/blog/scripts/ego_publish.mjs --channel juejin --post /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>
+```
+- 行为：打开 `juejin.cn/editor/drafts/new`，填入标题与 `exports/juejin.md`，自动触发草稿保存，人工选分类与 3–5 个技术标签后发布。
+
+### 通道 4：Linux.do（极客社区，双通道）
+- **优先方式 A（Discourse API，适合已申请 User/Admin API Key）**：
+  ```bash
+  # 先从 ~/.config/blog-publish.env 加载 LINUXDO_API_KEY 与 LINUXDO_API_USERNAME
+  python3 /home/chuan/blog/scripts/publish_linuxdo.py \
+    --post /home/chuan/blog/posts/<YYYY-MM-DD>-<slug> \
+    --category <分类ID> --dry-run
+  # 核对无误后加 --publish 实发并写入 linuxdo-result.json
+  ```
+- **通用方式 B（`ego` 浏览器打开编辑器填稿）**：
+  ```bash
+  node /home/chuan/blog/scripts/ego_publish.mjs --channel linuxdo --post /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>
+  ```
+  打开 `linux.do` 新建主题弹窗/草稿，填入标题与 `exports/linuxdo.md`，人工确认版块与标签后点击创建主题。
+
+### 通道 5：B站（无露脸无配音短片）
+完整制作流程见 [bilibili-workflow.md](bilibili-workflow.md)。视频渲染为 `video/out.mp4` 后上传草稿/投稿页：
+```bash
+node /home/chuan/blog/scripts/ego_publish.mjs --channel bilibili --post /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>
+```
+- 打开 B 站创作中心投稿页（`member.bilibili.com/platform/upload/video/frame`），自动填充标题、简介、标签并触发文件上传与封面选择（或配合 `biliup` CLI 命令行投稿），最终投稿按钮由人确认；**务必勾选 AI 辅助生成声明（如适用）**。
+
+---
+
+## 归档底座：Ghost 博客（`blog.contextlm.top`，提供图床 CDN、交互沙盘与中文原版归档）
 
 ```bash
 cd /home/chuan/context-osv6
 bash scripts/deploy-blog-post.sh /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/publish.json
 ```
+*注：*
+- *先跑 Ghost 发布的好处是图片会自动 scp 至 VPS `/data/ghost/content/images/<YYYY>/<MM>/` 并生成可公开访问的 HTTPS URL，随后运行 `adapt_post.py` 即可让 CSDN/掘金/Substack 直接引用有效图床链接，且 `deploy-blog-post.sh` 会自动重build 官网门户「最新文章」RSS。注意检查 `deploy-blog-post.sh` 内的 `CDN_DIR` 年月参数与文章月份一致。*
+- ***中英文同步策略（SEO / Canonical 分权）**：*
+  - *存量老文章不重发 Ghost（仓内绝大多数老稿已在线）。*
+  - *新文章中文 `publish.json` 照常同步发布 Ghost（自引 canonical、未删改原版归档、交互沙盘宿主）。*
+  - *英文 `en.md` 主发 `.substack.com` 原生域（Substack 不支持配置外部 `rel="canonical"`）；若同时用 `publish.en.json` 归档英文至 Ghost，应先发布 Substack，并在 `publish.en.json` 写入 `"canonical_url": "https://xingchuan0105.substack.com/p/<slug>"`，`deploy-blog-post.sh` 会写入 Ghost `posts.canonical_url`（由 Ghost 将 canonical 指向 Substack 并自动排除出 XML sitemap，防止双份英文页面竞争权重）。*
 
-`publish.json` 字段：`input`（手稿绝对路径）、`title`、`slug`、`author`、`excerpt`、`cover`（本地封面绝对路径）、`blog_url`、可选 `tags`（标签名数组，远端自动建 tag 并挂到 post）。本仓每篇 `posts/<YYYY-MM-DD>-<slug>/publish.json` 已按此生成。
+## 降级辅线：公众号与 X（可选顺手同步）
+- 公众号草稿箱：`context-osv6/scripts/wechat-publish.py`（走 VPS 固定白名单出口推送）。
+- X：`context-osv6/scripts/x-publish.py`（**以后不发文章或长推全文，仅用于转发 Substack 链接** + 1–2 句短导语）。
 
-脚本做的事（无需手工重复）：
-1. `scripts/article_html.py manifest` 列出手稿引用的本地图片 → scp 到 VPS `/data/ghost/content/images/<YYYY>/<MM>/`，正文引用重写为 CDN URL；
-2. `article_html.py ghost` 转 Ghost HTML → `/tmp/post_payload.json`；
-3. SSH 进 VPS：备份 `ghost.db` → 停 `ghost-blog` 容器 → sqlite 直写 posts 表（按 slug 更新或插入，status=published）→ 起容器；
-4. curl 验证 `https://blog.contextlm.top/<slug>/` 返回 200。
+## 发布后闭环
 
-**注意**：脚本内图片目录与 CDN 前缀硬编码为 `2026/09`（`CDN_DIR`、`FEATURE_IMAGE_URL`）。跨月发布前先改脚本里的年月，或接受图片归档在 09 目录（URL 仍能访问，无实际影响）。
-
-## 通道 B：Ghost Admin API（仅草稿，营销文流程用）
-
-```bash
-cd /home/chuan/contextlm-marketing
-set -a && source .env && set +a
-python3 pipelines/ghost_push_draft.py /home/chuan/blog/drafts/<file>.md   # 或 posts/<YYYY-MM-DD>-<slug>/index.md
-```
-
-规则（来自 `runbooks/publish-gate.md`）：**API/脚本只建 draft，发布按钮只能人点**。配图另有 `pipelines/ghost_upload_image.py`。
-
-## 通道 C：微信公众号草稿箱
-
-```bash
-cd /home/chuan/context-osv6
-python3 scripts/wechat-publish.py \
-  --input /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/index.md \
-  --title "<标题>" --cover <封面图> --digest "<摘要>" \
-  --push --result /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/wechat-result.json
-```
-
-- 仅导出不推送：把 `--push` 换成 `--export out.html`（产出可直接粘贴进公众号编辑器的内联样式 HTML，本仓 `posts/*/wechat.html` 即此物）。
-- `--update-draft <media_id>` 原地更新已有草稿；`--thumb-id` 复用已传封面。
-- **IP 白名单**：`errcode 40164` = 当前出口 IP 不在公众号后台白名单。**本机 IP 容易变，VPS IP 固定且已加白——优先走 VPS 出口推送**：
-  ```bash
-  # 在本仓所在 WSL 执行；凭据经环境变量注入，不落 VPS 磁盘
-  cd /home/chuan/context-osv6 && set -a && source avrag-rs/.env && set +a
-  S="$VPS_MAIN_USER@$VPS_MAIN_HOST"
-  sshpass -p "$VPS_MAIN_PASSWORD" ssh -o StrictHostKeyChecking=no "$S" "mkdir -p /tmp/wpub"
-  sshpass -p "$VPS_MAIN_PASSWORD" scp -o StrictHostKeyChecking=no \
-    scripts/wechat-publish.py scripts/article_html.py \
-    /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/index.md \
-    /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/images/00-cover-2x1.jpg "$S:/tmp/wpub/"
-  sshpass -p "$VPS_MAIN_PASSWORD" ssh "$S" \
-    "cd /tmp/wpub && WECHAT_APP_ID='$WECHAT_APP_ID' WECHAT_APP_SECRET='$WECHAT_APP_SECRET' \
-     python3 wechat-publish.py --input index.md --title '<标题>' --digest '<摘要>' \
-     --cover 00-cover-2x1.jpg --push --result wechat-result.json && cat wechat-result.json"
-  # 回存回执
-  sshpass -p "$VPS_MAIN_PASSWORD" scp "$S:/tmp/wpub/wechat-result.json" \
-    /home/chuan/blog/posts/<YYYY-MM-DD>-<slug>/wechat-result.json
-  ```
-- 推送只进**草稿箱**；群发/发布在公众号后台由人操作。
-
-## 通道 D：X thread（英文全文）
-
-约定：英文手稿 `posts/<dir>/en.md`，Ghost 配置 `publish.en.json`（`slug` 统一 `en-<原slug>`，`tags: ["English"]`），thread 定义 `thread.json`，发推回执 `x-result.json`。英文文章入口 = `https://blog.contextlm.top/tag/english/`。
-
-```bash
-cd /home/chuan/context-osv6
-# 1. Ghost 发英文全文（同通道 A）
-bash scripts/deploy-blog-post.sh /home/chuan/blog/posts/<dir>/publish.en.json
-
-# 2. 拆分 thread 并预览
-python3 scripts/x-publish.py split \
-  --input /home/chuan/blog/posts/<dir>/en.md \
-  --output /home/chuan/blog/posts/<dir>/thread.json \
-  --title "<英文标题>" --link "https://blog.contextlm.top/en-<slug>/"
-
-# 3. 干跑：逐条看推文与费用
-python3 scripts/x-publish.py post \
-  --thread /home/chuan/blog/posts/<dir>/thread.json \
-  --result /home/chuan/blog/posts/<dir>/x-result.json --dry-run
-
-# 4. 实发（去掉 --dry-run）
-```
-
-- **拆分规则**：按 markdown 块→段落→句→词逐级贪心装填，≤280 字符/推（非会员上限），`i/N` 前缀编号，跨块续接加 `…` 标记；`References/引用` 标题后内容不进 thread；文内链接被剥掉（含 URL 的推 $0.20/条，普通推 $0.015/条），博客链接只在末条。
-- **断点续传**：每条发完即写 `x-result.json`；中断/余额不足（HTTP 402）后重跑自动从断条继续。thread.json 改动后 hash 不匹配则从头发。
-- **节奏**：批量发布每天 1–2 个 thread，避免新号触发风控；`--interval` 控制条间间隔（默认 2s）。
-- X API 为 pay-per-use：credit 在 developer.x.com 预购；干跑输出预估费用。
-
-## VPS 事实
-
-- 主机：`VPS_MAIN_HOST`（43.161.220.253），Ghost 跑在 docker `ghost-blog`，数据 `/data/ghost/`（独立挂载 40G 盘），DB = `/data/ghost/content/data/ghost.db`（SQLite）。
-- Nginx 反代 + Let's Encrypt SSL；配置源在 `context-osv6/deploy/nginx/ghost.conf`，站点部署走 `scripts/deploy-public-sites.sh`。
-- 查线上文章元数据（只读）：
-  ```bash
-  cd /home/chuan/context-osv6 && set -a && source avrag-rs/.env && set +a
-  sshpass -p "$VPS_MAIN_PASSWORD" ssh "$VPS_MAIN_USER@$VPS_MAIN_HOST" \
-    "sqlite3 /data/ghost/content/data/ghost.db 'SELECT slug,title,published_at FROM posts WHERE type=\"post\"'"
-  ```
-
-## 发布后
-
-- 更新 `index.md` 对应行（渠道状态、URL）。
-- `log.md` 追加 `## [YYYY-MM-DD] publish | <slug>`。
+1. 将回执 URL 填回文章 `index.md` frontmatter 的 `channels` 字段。
+2. 更新 `index.md` 总目对应行。
+3. 在 `log.md` 追加 `## [YYYY-MM-DD] publish | <slug>`。

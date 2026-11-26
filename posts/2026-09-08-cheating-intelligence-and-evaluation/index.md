@@ -3,6 +3,9 @@ slug: "cheating-intelligence-and-evaluation"
 status: "published"
 channels:
   ghost: "https://blog.contextlm.top/cheating-intelligence-and-evaluation/"
+  csdn: "https://blog.csdn.net/chelio0/article/details/170967687"
+  juejin: "https://juejin.cn/post/7709320849257938954"
+  substack: "https://xingchuan0105.substack.com/p/cheating-is-the-sole-measure-of-intelligence"
   wechat: true
   zhihu: true
 date: 2026-09-08

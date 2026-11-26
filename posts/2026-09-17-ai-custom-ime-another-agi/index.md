@@ -6,6 +6,9 @@ status: published
 tags: [观点]
 channels:
   ghost: "https://blog.contextlm.top/ai-custom-ime-another-agi/"
+  csdn: "https://blog.csdn.net/chelio0/article/details/170967362"
+  juejin: "https://juejin.cn/post/7709095657454075930"
+  substack: "https://xingchuan0105.substack.com/p/the-day-i-finished-configuring-rime"
   wechat: true（已进草稿箱，draft_id 见 wechat-result.json）
 ---
 

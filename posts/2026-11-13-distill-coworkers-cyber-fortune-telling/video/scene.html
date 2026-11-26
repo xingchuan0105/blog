@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" href="data:," />
+<title>把员工的聊天记录喂给 AI，只是一场包装华丽的赛博算命</title>
+<style>
+  :root {
+    --darkness: 1;
+    --bg: #111317;
+    --ink: #F4F1EA;
+    --muted: #9AA1AE;
+    --card-bg: rgba(24, 27, 34, 0.82);
+    --card-border: rgba(244, 241, 234, 0.18);
+    --red: #FF5A36;
+    --blue: #5B9BFF;
+    --font-sans: "Noto Sans CJK SC", "Ubuntu Sans", "DejaVu Sans", sans-serif;
+    --font-mono: "Noto Sans Mono CJK SC", "DejaVu Sans Mono", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage-root {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Layer 0: Three.js Orthographic WebGL */
+  #webgl-stage {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    display: block;
+    z-index: 0;
+  }
+
+  /* Layer 1: SVG Vector Strokes & Leader Lines */
+  #svg-overlay {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Layer 2: DOM + CSS Typography & Glass Cards (Zero CSS transitions; purely GSAP-driven) */
+  #dom-overlay {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .hud-header {
+    position: absolute;
+    top: 34px;
+    left: 96px;
+    right: 96px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--card-border);
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .hud-act-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+  }
+
+  .hud-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--red);
+    display: inline-block;
+  }
+
+  .progress-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: rgba(128, 128, 128, 0.22);
+    z-index: 5;
+  }
+
+  #progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--red);
+  }
+
+  .panel {
+    position: absolute;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .glass-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 22px 28px;
+  }
+
+  .kicker-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--red);
+    margin-bottom: 18px;
+  }
+
+  .kicker-bar {
+    width: 12px;
+    height: 28px;
+    background: var(--red);
+    display: inline-block;
+  }
+
+  /* Act 0: Hook */
+  #act-hook-copy {
+    left: 96px;
+    top: 210px;
+    width: 720px;
+  }
+
+  .hook-h1 {
+    font-size: 76px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+
+  .hook-accent {
+    color: var(--red);
+  }
+
+  .hook-sub {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 660px;
+  }
+
+  #hook-ball-callout {
+    left: 1380px;
+    top: 155px;
+    width: 420px;
+  }
+
+  /* Act Header (Acts 1..4) */
+  .section-head {
+    left: 96px;
+    top: 112px;
+    max-width: 1120px;
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  /* Act 1: Origin */
+  .pin-tag {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    padding: 8px 16px;
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-size: 22px;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+  }
+
+  .pin-tag .num {
+    font-family: var(--font-mono);
+    color: var(--blue);
+    margin-right: 8px;
+  }
+
+  .pin-tag.is-red .num {
+    color: var(--red);
+  }
+
+  #origin-stamp {
+    left: 960px;
+    top: 285px;
+    transform: translate(-50%, -50%) rotate(-8deg);
+    padding: 14px 30px;
+    border: 3px solid var(--red);
+    background: rgba(244, 241, 234, 0.94);
+    color: var(--red);
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  #origin-bottom-note {
+    left: 96px;
+    top: 730px;
+    width: 820px;
+    border-left: 6px solid var(--red);
+  }
+
+  /* Act 2: Deconstruction */
+  .compare-card {
+    top: 210px;
+    width: 740px;
+    height: 245px;
+    padding: 26px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #decon-left-card {
+    left: 112px;
+    border-top: 5px solid var(--blue);
+  }
+
+  #decon-right-card {
+    left: 1068px;
+    border-top: 5px solid var(--red);
+  }
+
+  .card-label {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 14px;
+    line-height: 1.25;
+  }
+
+  .card-body {
+    font-size: 25px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* Act 3: Four Glass Filter Plates */
+  .filter-card {
+    left: 1150px;
+    width: 674px;
+    padding: 18px 24px;
+    border-left: 5px solid var(--red);
+  }
+
+  .filter-card .card-label {
+    font-size: 18px;
+    margin-bottom: 4px;
+    color: var(--red);
+  }
+
+  .filter-card .card-title {
+    font-size: 28px;
+    margin-bottom: 4px;
+  }
+
+  .filter-card .card-body {
+    font-size: 21px;
+    line-height: 1.4;
+  }
+
+  #filter-snr-card {
+    left: 96px;
+    top: 715px;
+    width: 560px;
+    border-left: 5px solid var(--red);
+  }
+
+  /* Act 4: Overfitting + Three Towers + Outro */
+  #overfit-left-card {
+    left: 96px;
+    top: 230px;
+    width: 480px;
+    border-left: 5px solid var(--red);
+  }
+
+  #overfit-right-card {
+    left: 1344px;
+    top: 230px;
+    width: 480px;
+    border-left: 5px solid var(--blue);
+  }
+
+  .tower-tag {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    width: 270px;
+    padding: 10px 14px;
+    background: var(--card-bg);
+    border: 2px solid var(--blue);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    text-align: center;
+    opacity: 0;
+  }
+
+  .tower-tag.is-trash {
+    width: 210px;
+    border-color: var(--red);
+  }
+
+  .tower-tag h4 {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .tower-tag p {
+    font-size: 17px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  #outro-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 19, 23, 0.90);
+    opacity: 0;
+    z-index: 3;
+  }
+
+  #outro-panel {
+    left: 160px;
+    right: 160px;
+    top: 270px;
+    z-index: 4;
+    border-left: 10px solid var(--red);
+    padding-left: 48px;
+  }
+
+  .outro-main {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: #F4F1EA;
+    margin-bottom: 28px;
+  }
+
+  .outro-sub {
+    font-size: 34px;
+    font-weight: 700;
+    color: #5B9BFF;
+    margin-bottom: 36px;
+  }
+
+  .outro-foot {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    color: #9AA1AE;
+  }
+
+  /* Bottom Beat Caption Pill */
+  #caption-wrap {
+    position: absolute;
+    left: 50%;
+    bottom: 66px;
+    transform: translateX(-50%);
+    z-index: 6;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  #caption-pill {
+    padding: 14px 40px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+  }
+</style>
+</head>
+<body>
+<div id="stage-root">
+  <div class="progress-track"><div id="progress-fill"></div></div>
+
+  <!-- Layer 0: Three.js WebGL -->
+  <canvas id="webgl-stage" width="1920" height="1080"></canvas>
+
+  <!-- Layer 1: SVG Vector Overlay -->
+  <svg id="svg-overlay" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="clip-decon-left" clipPathUnits="objectBoundingBox">
+        <rect id="clip-decon-left-rect" x="0" y="0" width="1" height="0" />
+      </clipPath>
+      <clipPath id="clip-decon-right" clipPathUnits="objectBoundingBox">
+        <rect id="clip-decon-right-rect" x="0" y="0" width="1" height="0" />
+      </clipPath>
+    </defs>
+
+    <!-- Hook Callout Leader -->
+    <polyline id="svg-hook-leader" fill="none" stroke="#FF5A36" stroke-width="3" points="1180,450 1300,260 1350,260" opacity="0" />
+    <circle id="svg-hook-dot" cx="1180" cy="450" r="6" fill="#FF5A36" opacity="0" />
+
+    <!-- Origin Red Diagonal Slash -->
+    <line id="svg-origin-slash" x1="430" y1="680" x2="1490" y2="335" stroke="#D9381E" stroke-width="8" stroke-linecap="square" opacity="0" />
+
+    <!-- Deconstruction Borders & Center Split Crack -->
+    <rect id="svg-decon-left-frame" x="112" y="210" width="740" height="245" fill="none" stroke="#1E56A0" stroke-width="3" opacity="0" />
+    <rect id="svg-decon-right-frame" x="1068" y="210" width="740" height="245" fill="none" stroke="#D9381E" stroke-width="3" opacity="0" />
+    <path id="svg-split-crack" d="M 960 485 L 952 555 L 969 625 L 950 700 L 966 775 L 958 835" fill="none" stroke="#D9381E" stroke-width="4" opacity="0" />
+
+    <!-- Filter 4 Dynamic Plate Leader Lines -->
+    <polyline id="svg-filter-line-3" fill="none" stroke="#D9381E" stroke-width="2.5" points="800,230 1080,230 1150,230" opacity="0" />
+    <polyline id="svg-filter-line-2" fill="none" stroke="#D9381E" stroke-width="2.5" points="800,400 1080,400 1150,400" opacity="0" />
+    <polyline id="svg-filter-line-1" fill="none" stroke="#D9381E" stroke-width="2.5" points="800,570 1080,570 1150,570" opacity="0" />
+    <polyline id="svg-filter-line-0" fill="none" stroke="#D9381E" stroke-width="2.5" points="800,740 1080,740 1150,740" opacity="0" />
+    <circle id="svg-filter-dot-3" cx="800" cy="230" r="5" fill="#D9381E" opacity="0" />
+    <circle id="svg-filter-dot-2" cx="800" cy="400" r="5" fill="#D9381E" opacity="0" />
+    <circle id="svg-filter-dot-1" cx="800" cy="570" r="5" fill="#D9381E" opacity="0" />
+    <circle id="svg-filter-dot-0" cx="800" cy="740" r="5" fill="#D9381E" opacity="0" />
+
+    <!-- Overfitting Projected SVG Zigzag Overlay -->
+    <path id="svg-overfit-path" fill="none" stroke="#D9381E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="0" d="" />
+    <line id="svg-gen-line" x1="700" y1="600" x2="1200" y2="420" stroke="#1E56A0" stroke-width="5" stroke-dasharray="12 8" opacity="0" />
+  </svg>
+
+  <!-- Layer 2: DOM + CSS Typography & Glass Cards -->
+  <div id="dom-overlay">
+    <div class="hud-header">
+      <span id="hud-kicker">FIELD NOTE // 04 · 机制拆解</span>
+      <span class="hud-act-pill"><span class="hud-dot"></span><span id="hud-act-label">01 / HOOK</span></span>
+    </div>
+
+    <!-- Act 0: Hook -->
+    <div id="act-hook-copy" class="panel">
+      <div class="kicker-tag"><span class="kicker-bar"></span>反直觉实测</div>
+      <h1 class="hook-h1">把员工聊天记录<br />喂给 AI，<span class="hook-accent">是在算命</span></h1>
+      <p class="hook-sub">企业以为买到了组织能力；<br />其实买到的，只是一场包装华丽的赛博算命。</p>
+    </div>
+
+    <div id="hook-ball-callout" class="panel glass-card">
+      <div class="card-label" style="color: var(--red);">OUTPUT // 不可复现</div>
+      <div class="card-title" style="font-size: 28px; margin-bottom: 6px;">水晶球里的「工作分身」</div>
+      <div class="card-body" style="font-size: 21px;">消息流进玻璃蒸馏柱，折射出的只是语言表象。</div>
+    </div>
+
+    <!-- Act 1: Origin -->
+    <div id="act-origin-head" class="panel section-head">
+      <div class="section-eyebrow">02 / 起源拆解</div>
+      <h2 class="section-title">从 GitHub 玩梗到「企业交付」</h2>
+    </div>
+
+    <div id="pin-p1" class="pin-tag"><span class="num">01</span>接入 IM</div>
+    <div id="pin-p2" class="pin-tag"><span class="num">02</span>导出文档</div>
+    <div id="pin-p3" class="pin-tag"><span class="num">03</span>套分析框架</div>
+    <div id="pin-p4" class="pin-tag is-red"><span class="num">04</span>生成赛博分身</div>
+
+    <div id="origin-stamp" class="panel">原作初衷：朋克讽刺</div>
+
+    <div id="origin-bottom-note" class="panel glass-card">
+      <div class="card-label" style="color: var(--red);">现实转向 // 偷梁换柱</div>
+      <div class="card-body" style="font-size: 24px; color: var(--ink);">
+        原本讽刺老板急着裁员的开源创意，却被包装成 FDE / 企业知识萃取的正经交付项目。
+      </div>
+    </div>
+
+    <!-- Act 2: Deconstruction -->
+    <div id="act-decon-head" class="panel section-head">
+      <div class="section-eyebrow">03 / 概念拆穿</div>
+      <h2 class="section-title">借高端技术壳，卖玄学交差</h2>
+    </div>
+
+    <div id="decon-left-card" class="panel glass-card compare-card" style="clip-path: url(#clip-decon-left);">
+      <div class="card-label" style="color: var(--blue);">HINTON ET AL. (2015)</div>
+      <div class="card-title">真·知识蒸馏（神经网络压缩）</div>
+      <div class="card-body">可微数学机制 · 教师模型软概率对齐学生模型 · 输入边界与损失函数完全明确。</div>
+    </div>
+
+    <div id="decon-right-card" class="panel glass-card compare-card" style="clip-path: url(#clip-decon-right);">
+      <div class="card-label" style="color: var(--red);">伪命题 · 企业知识萃取</div>
+      <div class="card-title">聊天记录 = 行为轨迹 ≠ 知识</div>
+      <div class="card-body">从日志与对话中抓到的只是残缺表象；它既不是业务真相，也无法脱离语境复现。</div>
+    </div>
+
+    <!-- Act 3: Filter Plates -->
+    <div id="act-filter-head" class="panel section-head">
+      <div class="section-eyebrow">04 / 机制一 · 四重失真</div>
+      <h2 class="section-title">为什么从机制上就不可能？</h2>
+    </div>
+
+    <div id="filter-card-3" class="panel glass-card filter-card" style="top: 170px;">
+      <div class="card-label">LAYER 01 // 隐性触发</div>
+      <div class="card-title">不可捕捉的临场直觉</div>
+      <div class="card-body">对指令的瞬时理解、权衡与默会经验，从未写进聊天窗口。</div>
+    </div>
+    <div id="filter-card-2" class="panel glass-card filter-card" style="top: 345px;">
+      <div class="card-label">LAYER 02 // 职场失真</div>
+      <div class="card-title">妥协、敷衍与防御性表达</div>
+      <div class="card-body">工作沟通充满向上管理与免责话术，文本字面并不等于真实判断。</div>
+    </div>
+    <div id="filter-card-1" class="panel glass-card filter-card" style="top: 520px;">
+      <div class="card-label">LAYER 03 // 随机干扰</div>
+      <div class="card-title">无法剥离的纯粹运气</div>
+      <div class="card-body">当时刚好撞上的客户时机与外部偶然，聊天记录里看不出概率分布。</div>
+    </div>
+    <div id="filter-card-0" class="panel glass-card filter-card" style="top: 695px;">
+      <div class="card-label">LAYER 04 // 塔勒布《黑天鹅》</div>
+      <div class="card-title">事后合理化的叙事谬误</div>
+      <div class="card-body">哪怕员工诚实口述复盘，大脑也会为偶然编造因果——对复现反而有害。</div>
+    </div>
+
+    <div id="filter-snr-card" class="panel glass-card">
+      <div class="card-label" style="color: var(--red);">RESULT // 穿透四层滤网后</div>
+      <div class="card-title" style="font-size: 30px; margin-bottom: 6px;">只剩离散红色噪点</div>
+      <div class="card-body" style="font-size: 22px;">行为轨迹对于业务真相，无异于噪音。</div>
+    </div>
+
+    <!-- Act 4: Overfitting + Towers + Outro -->
+    <div id="act-overfit-head" class="panel section-head">
+      <div class="section-eyebrow">05 / 机制二 · 范式错误</div>
+      <h2 class="section-title">以个人为边界，等于主动追求过拟合</h2>
+    </div>
+
+    <div id="overfit-left-card" class="panel glass-card">
+      <div class="card-label" style="color: var(--red);">OVERFITTING // 过拟合红线</div>
+      <div class="card-title" style="font-size: 28px; margin-bottom: 8px;">只拟合彼时、彼刻、彼人</div>
+      <div class="card-body" style="font-size: 21px;">硬穿所有偶然散点，换个场景立刻失效。</div>
+    </div>
+
+    <div id="overfit-right-card" class="panel glass-card">
+      <div class="card-label" style="color: var(--blue);">GENERALIZATION // 可泛化规律</div>
+      <div class="card-title" style="font-size: 28px; margin-bottom: 8px;">剥离个人边界，才能被复用</div>
+      <div class="card-body" style="font-size: 21px;">AI 需要的是结构化流程与客观规律。</div>
+    </div>
+
+    <div id="act-towers-head" class="panel section-head">
+      <div class="section-eyebrow">06 / 企业 AI 正道</div>
+      <h2 class="section-title">告别算命，遵循三种基础范式</h2>
+    </div>
+
+    <div id="tower-tag-0" class="tower-tag">
+      <h4>01 自动化</h4>
+      <p>端到端交付业务价值 · 人当流水线维护者</p>
+    </div>
+    <div id="tower-tag-1" class="tower-tag">
+      <h4>02 副驾驶</h4>
+      <p>处理非结构化长尾 · 放大决策判断力</p>
+    </div>
+    <div id="tower-tag-2" class="tower-tag">
+      <h4>03 智能平台</h4>
+      <p>连接业务对象与场景 · 实现全新业务结果</p>
+    </div>
+    <div id="tower-tag-trash" class="tower-tag is-trash">
+      <h4 style="color: var(--red);">蒸馏员工</h4>
+      <p>历史的垃圾堆</p>
+    </div>
+
+    <div id="outro-scrim"></div>
+    <div id="outro-panel" class="panel">
+      <div class="outro-main">造成历史曲折的，<br />是拿着先进技术开倒车。</div>
+      <div class="outro-sub">企业 AI 正道：自动化 · 副驾驶 · 智能平台</div>
+      <div class="outro-foot">完整长文与参考出处，见评论区置顶链接</div>
+    </div>
+
+    <div id="caption-wrap">
+      <div id="caption-pill">直奔核心反常识</div>
+    </div>
+  </div>
+</div>
+
+<!-- STORYBOARD_DATA_SLOT -->
+<script id="storyboard-data" type="application/json">{"title": "把员工的聊天记录喂给 AI，只是一场包装华丽的赛博算命", "kicker": "FIELD NOTE // 04 · 机制拆解", "tag": "2026-11-13", "description": "原文数据与完整拆解见 blog.contextlm.top/distill-coworkers-cyber-fortune-telling/ | 讨论：你见过最离谱的「AI 知识萃取」项目是什么？", "hot_fix": {}, "scenes": [{"id": "hook", "type": "hook", "theme": "dark", "duration": 10.61, "badge": "反直觉实测", "headline": "把员工聊天记录喂给 AI", "sub": "企业买的不是组织能力，是一场包装华丽的赛博算命", "captions": ["直奔核心反常识", "聊天记录喂给模型", "这门生意其实在算命"], "narration": "把员工聊天记录喂给 AI，企业以为买到了组织能力，其实买到的，只是一场包装华丽的赛博算命。"}, {"id": "origin", "type": "origin", "theme": "light", "duration": 22.27, "headline": "从 GitHub 玩梗到「企业交付」", "captions": ["去年爆火的开源玩梗", "接入 IM 下载聊天记录", "套个框架生成同事分身", "原作初衷是朋克讽刺", "却被包装成正经企业交付"], "narration": "去年 GitHub 爆火了一个项目叫蒸馏同事：接入聊天软件、导出工作文档、套上分析框架，生成赛博分身。原作本是带点朋克精神，讽刺老板急着裁员的玩梗项目；最近却被包装成企业知识萃取的正经交付，恰好踩中了低成本替代人力的贪婪心理。"}, {"id": "deconstruct", "type": "deconstruct", "theme": "light", "duration": 17.16, "headline": "概念拆穿：真蒸馏 vs 行为轨迹", "captions": ["先把偷换的概念拆穿", "真蒸馏是神经网络压缩", "聊天记录只是行为轨迹", "行为轨迹根本不等于知识"], "narration": "先把被偷换的概念拆穿。Hinton 二零一五年提出的知识蒸馏，是严谨的神经网络概率压缩，输入边界与目标函数完全明确。而从聊天记录和工作日志里抓到的，根本不是知识，只是残缺的行为轨迹。"}, {"id": "filter", "type": "filter", "theme": "light", "duration": 22.85, "headline": "为什么从机制上就不可能？", "captions": ["为什么从机制上不可能", "第一层：不可捕捉的直觉", "第二层：职场里的敷衍防御", "第三层：被忽略的随机运气", "第四层：黑天鹅叙事谬误", "穿过四层后只剩红噪点"], "narration": "为什么从机制上就不可能？第一层是不可捕捉的临场直觉，第二层是职场里的妥协敷衍与防御话术，第三层是纯粹的运气。穿透这几层后，记录里只剩红色噪点。哪怕专家事后诚实复盘，塔勒布在黑天鹅里称之为叙事谬误：大脑强行编造因果，对复现反而有害。"}, {"id": "overfit", "type": "overfit", "theme": "light", "duration": 23.16, "headline": "范式冲突与企业 AI 的三种正道", "captions": ["把个人当成拟合边界", "这是主动追求过拟合", "只适用彼时彼刻彼人", "企业 AI 只有三种正道", "自动化 · 副驾驶 · 智能平台", "明年今日它该进垃圾堆"], "narration": "更致命的是，以个人为边界分析业务，等于主动追求过拟合，只能解释彼时彼刻彼人，无法泛化复用。企业用 AI 的正道只有三种：端到端交付的自动化、赋能长尾的副驾驶、以及连接业务对象的智能平台。别拿先进技术开倒车，明年今日，它该进历史的垃圾堆。"}]}</script>
+<script src="../../../scripts/vendor/gsap.min.js"></script>
+<script type="module" src="../../../scripts/scene_engine/cyber_divination_scene.js"></script>
+</body>
+</html>

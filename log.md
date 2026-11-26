@@ -2,6 +2,104 @@
 
 格式：`## [YYYY-MM-DD] <op> | <对象>` —— op ∈ `ingest / publish / revise / lint / restructure`。倒序追加。
 
+## [2026-11-18] publish | Day 1 存量搬迁完成（小狼毫 + 作弊与智力评测，三平台上线）
+
+- **昨日（11-17）数据巡检**：CSDN `170916642` 已过审（186 阅读 / 4 赞 / 5 藏）；掘金 `7708701804201426995` 2 展现 / 8 阅读（升至 `LV.1`）；B站 `BV1whsg6FEF3` `state: 0` 公开（40 播放）；Substack `225302381` 0 订阅。
+- **Day 1 ①《重新调好小狼毫那天，我想到了“另一种 AGI”》**（新增手写 SVG 管线图 `01-rime-pipeline.{svg,png}` 与英文版 `-en`）：
+  - CSDN：`https://blog.csdn.net/chelio0/article/details/170967362`
+  - 稀土掘金：`https://juejin.cn/post/7709095657454075930`
+  - Substack：`https://xingchuan0105.substack.com/p/the-day-i-finished-configuring-rime`
+- **Day 1 ②《作弊是衡量智力的唯一标准》**（新增手写 SVG 责任链对比图 `01-eval-loop.{svg,png}` 与英文版 `-en`）：
+  - CSDN：`https://blog.csdn.net/chelio0/article/details/170967687`
+  - 稀土掘金：`https://juejin.cn/post/7709320849257938954`
+  - Substack：`https://xingchuan0105.substack.com/p/cheating-is-the-sole-measure-of-intelligence`
+- **台账与脚手架同步**：回填两篇文章 `index.md` / `en.md` 的 `channels` 字段及主索引 `index.md`；修复 `scripts/adapt_post.py` 解析 YAML 标题末尾引号被误截 Bug，升级 `scripts/ego_publish.mjs` 集成 CSDN 自动批传本地图与 Substack HTML 超链/代码转换；新增 `2026-09-08` Substack Notes 切片 `exports/substack-notes.md`。
+- **Day 1 社交补发实证落地**：作者确认已发出《Cheating Is the Sole Measure of Intelligence》Note 1（`xingchuan0105.substack.com/notes`）及《Distill Coworkers》X Substack 链接转发推文（`@cHuaNXiNg105`）。
+- **Ghost 与多平台定位升级（Canonical 规范落地）**：明确新文章中文 `index.md` 同步发 Ghost（原版档案、门户 RSS 刷新、图床 CDN、交互沙盘宿主），存量老文章不重发 Ghost；升级 `context-osv6/scripts/deploy-blog-post.sh` 支持读取 `publish.json` 可选 `"canonical_url"` 字段写入 Ghost `posts.canonical_url`（若英文 `en.md` 同步归档 Ghost，则将该字段指向 Substack 原文 URL 防止双英文页 SEO 分权），同步更新 `docs/publishing.md`、`docs/channel-adaptation.md` 与 `docs/repo-conventions.md`。
+
+## [2026-11-17] restructure | 存量 56 篇盘点与四周全平台搬迁计划
+
+- 盘点 `posts/`（56 篇：1 已闭环 + 46 待搬正式文章 + 7 智遥推广下架档 + 2 知乎短答）与 `drafts/`（2 篇待审对比文 + 6 份研究骨架/弹药库），澄清“35 篇含微信外链图”已过时（`wxImg=0`），并完成 Phase 0 三项修复（`2026-09-28-the-pacified` 改为 `status: published` + 补 `channels.ghost`；清理 `2025-01-12` 标题 `&amp;` 与 `2025-06-14` 标题 `\u200b`）。
+- 交叉验证 `@cHuaNXiNg105` 线上 26 条主时间线推文与 10 份 `x-result.json`：确认全部 10 篇已有 `en.md` 均已发过 X 英文长推（另 `08-15 RAG` 与 `08-30 DeepSeek 平替` 仅发过中文卡片），据此锁定精选代表作优先级与 X 防重复链接策略。
+- 按作者定调定稿 `docs/migration-plan-2026-11.md`：过往文章零多模态配图（仅必要时手写 SVG 示意图）；掘金含《十六种网络效应》同步全搬（共 41 篇存量 + 2 新稿）；Substack 保留勾选电子邮件发送；在 `AGENTS.md` 任务路由接入入口。
+
+## [2026-11-17] restructure | X 分发策略调整为仅转发 Substack 链接 & 拆发 3 条 Substack Notes
+
+- **X 策略修订**：按作者指示明确「X 以后不发文章（含长推全文），仅用于转发 Substack 链接（配 1–2 句短导语）」，同步更新 `AGENTS.md`、`docs/channel-adaptation.md`、`docs/publishing.md`。
+- **Substack Notes 切片就绪**：从英文版拆出 3 条独立英文 Notes（均过 L2 零 `-ly` 副词检查）并归档至 `posts/2026-11-13-distill-coworkers-cyber-fortune-telling/exports/substack-notes.md`：
+  - Note 1（附原生文章卡片 `feeding-employees-chat-logs-to-ai`）已填入 Substack Note 发布弹窗并留人工发布闸；
+  - Note 2（机制与叙事谬误 + `01-distill-coworkers.jpg`）与 Note 3（企业 AI 三范式 + `02-cyber-divination.jpg`）已存入 Substack Notes 草稿箱，便于错峰发出。
+- **X 转发预填**：已按新规打开 `x.com/intent/post` 预填本篇 Substack 链接短评并留发布确认闸。
+
+## [2026-11-17] publish | distill-coworkers-cyber-fortune-telling（CSDN、掘金 & Substack 发文上线）
+
+- **CSDN**：已发布（审核中）→ `https://blog.csdn.net/chelio0/article/details/170916642`；针对外部图床转存失败问题，通过 CSDN Markdown 编辑器 Vue `upLoadImg` 上传 3 张本地配图至 `i-blog.csdnimg.cn/direct/*.jpeg` 并清理重粘全篇后提交。
+- **稀土掘金**：已发布上线 → `https://juejin.cn/post/7708701804201426995`（分类`人工智能`，标签`人工智能`）。
+- **Linux.do**：因邀请制按作者指令放弃，已关闭 `pub-linuxdo-20261117` 浏览器任务空间。
+- **Substack**：作者已开通原生专栏 `https://xingchuan0105.substack.com`（「chuan 的 Substack」，Publication ID `12344756`）；已注入英文稿 `exports/substack.md`（3 张 Ghost CDN 配图自动转存 `substackcdn.com`），经作者确认后正式发布上线 → `https://xingchuan0105.substack.com/p/feeding-employees-chat-logs-to-ai`（标签 `AI`，`13:48`）。
+- **分发脚本适配**：同步更新 `scripts/ego_publish.mjs`（修复 `page.evaluate` 单对象传参；适配 CSDN PageDown `pre.editor__inner`、掘金 CodeMirror、Substack React `post-title` + TipTap ProseMirror HTML 粘贴与默认 `.substack.com` 发文地址）。
+- **台账同步**：更新 `posts/2026-11-13-distill-coworkers-cyber-fortune-telling/index.md`、`en.md` 与 `index.md`。
+
+## [2026-11-17] publish | distill-coworkers-cyber-fortune-telling（B站视频首发 & 品牌头像）
+
+首条 Three.js + SVG + GSAP 一镜到底知识短片完成配音混音、压制并投稿 B 站（账号「智遥洞察-商业-AI」，UID `326798093`）：
+- **B站回执**：`https://www.bilibili.com/video/BV1whsg6FEF3/`（`BV1whsg6FEF3`，投稿时间 `2026-11-17 12:16:40`，状态：转码完成 · 审核中），已勾选「含AI生成内容」声明，分区「知识」，回执存 `posts/2026-11-13-distill-coworkers-cyber-fortune-telling/bilibili-result.json`。
+- **引擎与产线升级**：`scripts/render_bili_video.mjs` 新增 WebGL 探测/本地 HTTP 托管、`--contact-sheet` 4×4 网格检查及 `loudnorm` + `sidechaincompress` 侧链压低混音；本地落盘 `scripts/vendor/`（`three@0.180.0` + `gsap@3.15.0`）；新增 `scripts/scene_engine/`（`iso_core.js` / `cyber_stations.js` / `cyber_divination_scene.js`）与 104 BPM 纯音乐生成脚本 `scripts/gen_bgm.py`（产出 `assets/bgm/editorial-pulse-104bpm.mp3`）。
+- **配音与成片**：`tts_sync.py` 合成 5 幕克隆音色并对齐时长（`96.05s`），输出 1080p/30fps 成片 `video/out.mp4`（`15 MB`）与 1146×717 封面 `video/cover.jpg`。
+- **频道视觉资产**：绘制 `assets/brand/bilibili-avatar.svg` 与 800×800 `assets/brand/bilibili-avatar.png`，已上传至 B 站头像更换页。
+- **台账同步**：`posts/2026-11-13-distill-coworkers-cyber-fortune-telling/index.md` `channels.bilibili` 与主索引 `index.md` 已更新。
+
+## [2026-11-15] restructure | 五平台分发与 B 站代码动画产线交接
+
+新增 `docs/handoff-2026-11-15-bilibili-motion.md`，固化本轮工程状态：分发链路与音频链路已实测通过（克隆音色 `status: OK`、双轨混音 2 秒冒烟通过），代码动画引擎（Three.js + SVG + GSAP）待实现。
+- 交接内容：一页纸摘要 / 关键决策与依据（平台取舍、B 站赛道、音色选型）/ 已交付文件清单含实测状态 / 下一步三层叠合引擎架构与强制约束 / WebGL 启动参数与联系表改造点 / 首条试验片五段一镜到底分镜 / 环境凭据与七个已知坑 / 复现命令 / 待作者确认三事项。
+- `AGENTS.md` 任务路由表新增“接手视频产线 / 排查断点”一行指向该文档。
+
+## [2026-11-15] restructure | 五大主阵地重构与 B 站无声视觉短片流水线
+
+根据内容调性与草根实战派定位重构仓库分发体系：英文主阵地 **Substack**，中文主阵地 **CSDN + 掘金 + Linux.do + B站**（Ghost 博客退为档案母库与图床 CDN 底座，公众号/知乎/X 降级辅线）。
+- 规范与规则更新：`AGENTS.md`、`docs/writing-standards.md`、`docs/channel-adaptation.md`、`docs/repo-conventions.md`、`docs/publishing.md`，新增 `docs/bilibili-workflow.md`（涵盖头部/腰部无配音短片六维拆解与 110–160 秒创作标准）。
+- 平台连通脚本（`scripts/`）：
+  - `adapt_post.py`：一键生成 `exports/{substack,csdn,juejin,linuxdo}.md` 并自动映射 Ghost CDN 图片 HTTPS 链接；已针对 `2026-11-13-distill-coworkers-cyber-fortune-telling` 实跑验证。
+  - `publish_linuxdo.py`：Linux.do Discourse REST API 发帖脚本（支持 `--dry-run`）。
+  - `ego_publish.mjs`：通过 Windows 侧已登录 `ego` 浏览器打开并填充 Substack / CSDN / 掘金 / Linux.do / B站 投稿编辑器，停在发布前人工确认闸。
+- B 站无露脸无配音视觉短片引擎：`init_bili_video.py` + `render_bili_video.mjs`（Swiss-Grid 纸墨风 Canvas 动效引擎 + Headless Chrome 逐帧推流 FFmpeg 压制 1080p MP4），已完成 2s 冒烟渲染验证。
+- B 站本人音色克隆与“以音定画”双轨扩展：`voice_clone.py`（阿里云百炼声音复刻 HTTP API + `enable_aigc_tag` 合规标识）+ `tts_sync.py`（分幕合成、ffprobe 测时长同步回写 `storyboard.json` 并拼接 `narration.wav`）+ `render_bili_video.mjs`（支持 `--narration` 与 `--bgm` 双轨自动混音）。
+
+## [2026-11-13] ingest | context-os-vs-notebooklm & context-os-vs-notion-ai
+
+起草首批 Context OS 对比长尾文章，存放于 `drafts/`（`status: draft`，待人审配图后走 `deploy-blog-post.sh` 发布）：
+- `drafts/context-os-vs-notebooklm.md`：对比 Gemini Notebook（原 NotebookLM）的访客强制登录、无官方 API/MCP 与本地数据限制，附 GLP-1 公开示例库与三问选型清单。
+- `drafts/context-os-vs-notion-ai.md`：对比 Notion AI 的协作页定位、席位计费与独立资料检索库分工，附 Ontology 公开示例库与三句选型准则。
+- 两篇均过 `editorial-gate.md`（S1/S2/S3/A3/L2/L3）与 `typography.md` 机检（L2 副词 0、CJK↔拉丁空格 0、粗体 1 处、弯引号）。
+
+## [2026-11-13] publish | distill-coworkers-cyber-fortune-telling
+
+《把员工的聊天记录喂给 AI，只是一场包装华丽的赛博算命》确认后全渠道发布。
+- Ghost 中文：`distill-coworkers-cyber-fortune-telling` 经 `deploy-blog-post.sh` 正式发布（HTTP 200）；图片归档至 `content/images/2026/11/`（脚本 CDN_DIR 已由 2026/09 改档）。
+- Ghost 英文：`en-distill-coworkers-cyber-fortune-telling` 发布；`en.md` 落地后两处副词改写（actively/intelligently），重发对齐线上（英文 L2 副词清零）。
+- X：英文长推 1 条实发（首条 https://x.com/i/status/2120946961742549475），`thread.json` / `x-result.json` 已归档。
+- 知乎：`zhihu.docx`（pandoc 图片内嵌，文档导入用）与 `zhihu.html`（复制粘贴备选）已生成；`zhihu-index.md` 与主索引 `index.md` 已登记；知乎端导入发布由人操作。
+- frontmatter 状态 `status: published`，`channels.ghost` 已填。
+
+## [2026-11-13] ingest | distill-coworkers-cyber-fortune-telling
+
+定稿排版《把员工的聊天记录喂给 AI，只是一场包装华丽的赛博算命》，Windows 桌面原稿入库 → `posts/2026-11-13-distill-coworkers-cyber-fortune-telling/`（原稿存 `variants/source-desktop.txt`）。
+- 排版：补 frontmatter、`>` 破题引语（新拟，抛问题不宣判）、六个编号小节、三种范式真枚举列表、文末 `### 引用与素材`（Hinton 知识蒸馏论文、塔勒布《黑天鹅》、“蒸馏同事”项目）；盘古之白与标点全角化，`的/地` 归一；typography 机检通过（CJK↔拉丁空格、行尾空格、弯引号均净）。编辑门禁仅作体检不改写：L2 残留副词 3 处（着实/完全/往往，第 20/36/46 行），留作者定夺。
+- 配图 3 张由百炼 qwen-image-3.0 生成（`oo connector run qwen -a generate_image`）：封面 `00-cover-16x9.jpg`（蒸馏器+水晶球，1920×1080）与正文插图 2 张；公众号封面居中裁 2:1（`00-cover-2x1.jpg`）。
+- 微信公众号：经 VPS 固定出口推送草稿箱成功（Draft Media ID: `49CyWFs2Stg5aEnR2L6LktGoTS9Ou8-OxWdGrDVtPN4Bff_YtyQewNdJTujtl0JT`，3 张正文图已传微信图床），`wechat.html` 与 `wechat-result.json` 已归档；群发待人工确认后点。
+- 待办（待作者确认草稿后）：Ghost 正式发布（`publish.json` 已备）、知乎产物（zhihu.docx/html）、X 英文 thread（en.md 待译）、`index.md` 总目登记。
+
+## [2026-10-14] publish | ai-era-join-if-you-cant-beat-them
+
+定稿《古典的殉道者，还是矩阵的合伙人？从凯奇拒签到黑客帝国分红，AI 时代的生存契约》，Windows 素材入库 → `posts/2026-10-14-ai-era-join-if-you-cant-beat-them/`。
+- 标题迭代：确立正式标题《古典的殉道者，还是矩阵的合伙人？从凯奇拒签到黑客帝国分红，AI 时代的生存契约》（英文：Classical Martyrs or Matrix Partners? From Nicolas Cage's Defiance to The Matrix Royalties）。
+- 文本润色与门禁：消除工程黑话与口语大白话，有限使用状语（主干直陈，大幅压缩状语从句与修饰衬字）；过编辑门禁（S1 结论不提前宣判、S2 反方古典抵抗者伦理完整出场、S3 纽约漫展与动作捕捉真实场景、S4 结尾禁空洞口号回扣黑客帝国同化意象、S5 插入北京互联网法院可识别性司法标准拉平强度、L2 中英文副词全部清零、R2 交付演艺数据资产化四维契约框架、R3 作者现身）。
+- 主题图与配图：生成 16:9 核心主题图（史密斯特工同化墨菲斯，绿色代码雨与液态数据吞噬意象，`00-cover-16x9.jpg`），居中裁切 2:1 公众号封面（`00-cover-2x1.jpg`）；搭配凯奇《暗影蜘蛛侠》黑色侦探剧照、邹兆龙《黑客帝国 2》塞拉夫茶馆剧照、保时捷 vs 小米对比图、基努·里维斯真人电影海报共 5 张配图。
+- 博客双语正式发布与同步更新：Ghost 中文版（`ai-era-join-if-you-cant-beat-them`）与英文版（`en-ai-era-join-if-you-cant-beat-them`）经 `deploy-blog-post.sh` 部署上线与原地更新（HTTP 200 验证），图片同步 VPS CDN。
+- 微信公众号草稿箱原地更新：经 VPS 固定白名单出口更新成功（Draft Media ID: `49CyWFs2Stg5aEnR2L6LklvIZRYXwwLLPH8QYorEfeS1PzFmut4WSpYzBYr8tUbF`），更新排版稿 `wechat.html`。
+- X thread 与知乎产物：更新切片 `thread.json`；重新导出 `zhihu.docx`（pandoc 图片内嵌）与 `zhihu.html`，总目 `zhihu-index.md` 与主索引 `index.md` 同步登记。
+
 ## [2026-10-12] publish | nobel-econ-2026
 
 定稿《2026 年诺贝尔经济学奖：为宏观稳定政策补上“微观基础”》，`drafts/` → `posts/`。
@@ -176,3 +274,10 @@
 
 - 成稿到 X/公众号/博客/知乎 四平台的改写与排版规则，基于各平台阅读场景与检索到的排版最佳实践
 - X：前两行钩子/1–3 句段/链接仅末条；公众号：≤5 行段/每屏一粗体；博客：H2 判断式/块引用配额；知乎：文章版与回答版分轨、术语白话解释、链接 ≤3
+
+## [2026-10-13] publish | en-another-agi（《另一种 AGI》英译）
+
+- Ghost 英文版发布：`https://blog.contextlm.top/en-another-agi/`（HTTP 200），封面复用中文版 16x9，`English` 标签挂载
+- 英文手稿完成严格副词剥离（0 个 -ly 副词；残留 -ly 词根仅 July/daily/monopoly 非副词）
+- X thread 发布完成：2 条长推（--limit 8000），首条 https://x.com/i/status/2109923378740318598
+- 实际花费 ≈ $0.215（1 条普通长推 + 1 条含链接长推）

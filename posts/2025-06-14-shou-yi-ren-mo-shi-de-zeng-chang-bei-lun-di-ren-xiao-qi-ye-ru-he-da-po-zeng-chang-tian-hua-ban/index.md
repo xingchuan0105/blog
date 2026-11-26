@@ -1,5 +1,5 @@
 ---
-title: "​​“手艺人模式”的增长悖论：低人效企业如何打破增长天花板？​​"
+title: "“手艺人模式”的增长悖论：低人效企业如何打破增长天花板？"
 author: "邢川"
 date: "2025-06-14"
 source: "https://mp.weixin.qq.com/s/uFcdKiQvDHFcNBxOPHutkw"
@@ -11,7 +11,7 @@ channels:
   wechat: true
 ---
 
-# ​​“手艺人模式”的增长悖论：低人效企业如何打破增长天花板？​​
+# “手艺人模式”的增长悖论：低人效企业如何打破增长天花板？
 
 > 作者: 邢川 | 发布时间: 2025-06-14 | [原文链接](https://mp.weixin.qq.com/s/uFcdKiQvDHFcNBxOPHutkw)
 

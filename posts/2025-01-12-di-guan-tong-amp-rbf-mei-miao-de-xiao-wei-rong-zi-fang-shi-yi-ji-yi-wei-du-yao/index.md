@@ -1,5 +1,5 @@
 ---
-title: "滴灌通&amp;RBF：美妙的小微融资方式，以及一味毒药"
+title: "滴灌通&RBF：美妙的小微融资方式，以及一味毒药"
 author: "邢川"
 date: "2025-01-12"
 source: "https://mp.weixin.qq.com/s/NkYpuGHeNw51aJKdo72D3g"
@@ -11,7 +11,7 @@ channels:
   wechat: true
 ---
 
-# 滴灌通&amp;RBF：美妙的小微融资方式，以及一味毒药
+# 滴灌通&RBF：美妙的小微融资方式，以及一味毒药
 
 > 作者: 邢川 | 发布时间: 2025-01-12 | [原文链接](https://mp.weixin.qq.com/s/NkYpuGHeNw51aJKdo72D3g)
 

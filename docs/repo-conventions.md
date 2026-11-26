@@ -1,44 +1,60 @@
-# 仓库管理规范（写作仓最佳实践落地版）
+# 仓库管理规范（写作仓落地版）
 
 ## 结构：folder-per-post
 
 ```
 posts/<YYYY-MM-DD>-<slug>/
-  index.md        # 手稿（YAML frontmatter + 正文），发布脚本的 input
-  images/         # 本篇全部图：封面、插图。相对引用 images/xx.jpg
-  publish.json    # Ghost 发布配置（deploy-blog-post.sh 的参数文件）
-  wechat.html     # 公众号排版产物（wechat-publish.py --export）
-  ghost.html      # （少数篇有）Ghost HTML 产物
-  *-result.json   # 推送回执（draft media_id / 验证结果）
-  variants/       # 本篇的过程稿：初稿、润色稿、公众号改写版
+  index.md        # 中文真源（YAML frontmatter + 正文）
+  en.md           # 英文真源（如有英文版）
+  images/         # 本篇全部配图：封面、插图，手稿内一律相对引用 images/xx.jpg
+  exports/        # 渠道适配导出产物（由 scripts/adapt_post.py 自动生成）
+    substack.md   # Substack 英文发文稿 + Notes 切片建议
+    csdn.md       # CSDN 发文稿（CDN 图床链接 + 搜索向结构）
+    juejin.md     # 掘金发文稿（工程向标签提示 + CDN 图床链接）
+    linuxdo.md    # Linux.do Discourse 论坛发帖稿
+  video/          # B站无声视觉短片工程（由 init_bili_video.py / render_bili_video.mjs 生成）
+    storyboard.json  # 分镜与卡点字幕脚本（110–160s）
+    scene.html       # 独立 HTML5 Canvas 动效引擎页
+    out.mp4          # 渲染成品（1920×1080 60fps + BGM）
+    cover.jpg        # B站封面（1146×717 或 1920×1080，≤8 字大字）
+  publish.json    # Ghost 中文发布配置
+  publish.en.json # Ghost 英文发布配置（可选；如与 Substack 双发应配 canonical_url 指向 Substack）
+  *-result.json   # 各平台推送回执（linuxdo-result.json / bilibili-result.json 等）
+  variants/       # 过程稿：初稿、润色稿、历史抓取备份
 ```
 
-- **一篇一目录，图随文走**。图片永远相对引用 `images/<file>`，不放公共图床目录，不引用 `E:\`、`C:\`、`/home/chuan/...` 等机器绝对路径（历史稿里的 `mp.weixin.qq.com` 远程图是例外：那是迁移遗留，见"已知缺口"）。
-- **slug 即主键**：目录名 = Ghost slug（拼音/英文 kebab-case）。未上过 Ghost 的用短英文自造 slug。改名 = 改线上 URL，慎重。
-- **frontmatter 字段**：`title, author, date, source(原公号链接,如有), slug, status, tags, channels.ghost, channels.wechat`。新稿至少写 `title/date/slug/status: draft`。
-- **`posts/` = 已发表记录**，内容应与线上对齐；修改手稿意味着要重发（见 publishing.md）。过程稿一律进 `variants/` 或 `drafts/`，不与定稿混。
+- **一篇一目录，图随文走**。手稿里图片永远相对引用 `images/<file>`；对外分发到 CSDN/掘金/Substack 时，由 `scripts/adapt_post.py` 自动按 Ghost CDN 映射重写为 HTTPS 地址（确保图片已随 Ghost 部署上传 CDN，或手动上传图床）。
+- **slug 即主键**：目录名 `<YYYY-MM-DD>-<slug>` 中的 slug 为全仓库唯一主键。
+- **frontmatter 字段**：
+  ```yaml
+  title: "..."
+  author: "邢川"
+  date: "YYYY-MM-DD"
+  slug: "<kebab-case>"
+  status: draft | published
+  tags: [观点|合集|分享|技术]
+  channels:
+    substack: ""          # Substack URL 或 pending
+    csdn: ""              # CSDN URL 或 pending
+    juejin: ""            # 掘金 URL 或 pending
+    linuxdo: ""           # Linux.do 帖子 URL 或 pending
+    bilibili: ""          # B站 BV 号/URL 或 pending
+    ghost: ""             # 档案母库 URL（blog.contextlm.top/<slug>/）
+    wechat: ""            # 辅线状态
+  ```
+- **`posts/` = 已定稿发布记录**；过程草稿统一放在 `drafts/` 或对应文章的 `variants/`。
 
-## 流转：ideas → drafts → posts
+## 流转：ideas → drafts → posts → exports / video
 
 1. `ideas/` 一句话选题，一行一条，攒着不展开。
-2. `drafts/<slug>.md`（图多时也可成目录）写作中稿件，`status: draft`。
-3. 发布：手稿定稿 → 补 frontmatter + `publish.json` → 按 publishing.md 发 Ghost/公众号 → **移入** `posts/<YYYY-MM-DD>-<slug>/`，过程稿收进 `variants/`。
-4. 每次入库/发布/大改：`index.md` 更新对应行 + `log.md` 追加一行。
+2. `drafts/<slug>.md` 写作中稿件，`status: draft`，需先过 [editorial-gate.md](editorial-gate.md)（长文线）与 [typography.md](typography.md)。
+3. 入库与档案化：定稿移入 `posts/<YYYY-MM-DD>-<slug>/`，配图归入 `images/`，优先推 Ghost 母库（使图片上线 CDN 获得稳定 HTTPS 链接）。
+4. 渠道适配：运行 `python3 scripts/adapt_post.py --post posts/<dir>` 生成 `exports/` 四端成稿。
+5. 分发推送：经 `publish_linuxdo.py` 或 `ego_publish.mjs` 推至 Substack / CSDN / 掘金 / Linux.do。
+6. 视频转化（精选篇目）：运行 `init_bili_video.py` 与 `render_bili_video.mjs` 生成 B 站无声视觉短片并经 `ego` 上传。
+7. 台账同步：每次入库/发布/修订，更新 `index.md` 对应行 + `log.md` 追加记录。
 
-## 素材管理
+## 历史遗留说明
 
-- **封面与插图源**通常在 Windows 侧：`E:\OneDrive\桌面`（AI 出图集散地）、Typora 图床 `C:\Users\xingc\AppData\Roaming\Typora\typora-user-images`。入库动作 = **复制**进 `posts/<YYYY-MM-DD>-<slug>/images/` 并把引用改相对路径——源文件日后可能被清理，仓内必须自足。
-- **素材即证据**：手稿引用的每张图都要在 images/ 里找得到；收稿时缺图先补（桌面/Typora/CDN 回抓）。
-- 外部引用（原文链接、资料页）留在 frontmatter `source` 或正文链接，不复制第三方全文进仓。
-
-## 索引与日志
-
-- `index.md`：全量总目，一行一篇：`日期 | 标题 | slug | 标签 | ghost | 公众号 | 备注`。发布状态以 Ghost 线上为准（查询命令见 publishing.md）。
-- `log.md`：追加式，倒序，`## [YYYY-MM-DD] <op> | <对象>`，op ∈ `ingest / publish / revise / lint / restructure`。
-- 定期 lint：孤立 post（index 漏登）、缺图、frontmatter 缺字段、`drafts/` 里超期未发的稿——顺手修或写进 log 提醒作者。
-
-## 已知缺口（接手者注意）
-
-- 35 篇迁移稿正文仍引用 `mp.weixin.qq.com` 图片（45 处）——线上 Ghost HTML 已是本地化图，手稿是抓取原貌；若重发这些篇，先用线上 HTML 或按 publishing.md 通道 A 重跑图片本地化。
-- `publish.json` 里 `cover` 为空的篇目表示线上无 feature image。
-- 近期 5 篇的 `publish.json` 为本仓重生成版本（input 指向本仓路径），与 context-osv6 里原文件路径不同——效果等价。
+- 历史文章中的 `wechat.html`、`zhihu.docx`、`zhihu.html`、`thread.json`、`x-result.json` 保留原位不删，作为档案证据。
+- 早期公众号迁移稿（`01–42`）本地 `images/` 均已就位（正文已无 `mp.weixin.qq.com` 远程图片链接）；但重发到 CSDN 时会拒绝 `blog.contextlm.top` 外链（提示“外链图片转存失败”），需经 `ego_publish.mjs` 内置上传链路把本地图直传 CSDN 图床。

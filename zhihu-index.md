@@ -6,6 +6,8 @@
 
 | 标题 | 文件 | 来源 |
 |---|---|---|
+| 把员工的聊天记录喂给 AI，只是一场包装华丽的赛博算命 | `posts/2026-11-13-distill-coworkers-cyber-fortune-telling/zhihu.html` | ghost |
+| 古典的殉道者，还是矩阵的合伙人？从凯奇拒签到黑客帝国分红，AI 时代的生存契约 | `posts/2026-10-14-ai-era-join-if-you-cant-beat-them/zhihu.html` | ghost |
 | 2026 年诺贝尔经济学奖：为宏观稳定政策补上“微观基础” | `posts/2026-10-12-nobel-econ-2026/zhihu.html` | ghost |
 | 4P是最好的营销策略么？ | `posts/2025-03-21-4pshi-zui-hao-de-ying-xiao-ce-lue-yao/zhihu.html` | ghost |
 | 重新调好小狼毫那天，我想到了“另一种 AGI” | `posts/2026-09-17-ai-custom-ime-another-agi/zhihu.html` | ghost |

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <defs>
+    <style>
+      .bg { fill: #FAF8F5; }
+      .grid { stroke: #E6E1D8; stroke-width: 1; }
+      .kicker { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #D9482B; letter-spacing: 2px; }
+      .title { font: 700 28px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .subtitle { font: 400 15px 'Noto Sans CJK SC', sans-serif; fill: #4B5563; }
+      .card-left { fill: #FFFFFF; stroke: #111827; stroke-width: 2.2; }
+      .card-right { fill: #FFFFFF; stroke: #9CA3AF; stroke-width: 2; }
+      .badge-teal { fill: #ECFDF5; stroke: #059669; stroke-width: 1.5; }
+      .badge-red { fill: #FEF2EE; stroke: #D9482B; stroke-width: 1.5; }
+      .btxt-teal { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #047857; }
+      .btxt-red { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #B9381F; }
+      .ctitle { font: 700 22px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .step { fill: #F4F1EA; stroke: #D1CBC0; stroke-width: 1.5; }
+      .step-dark { fill: #111827; }
+      .st-head { font: 700 16px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .st-body { font: 400 14px 'Noto Sans CJK SC', sans-serif; fill: #374151; }
+      .st-white { font: 700 16px 'Noto Sans CJK SC', sans-serif; fill: #FFFFFF; }
+      .st-subw { font: 400 14px 'Noto Sans CJK SC', sans-serif; fill: #D1D5DB; }
+      .arr { stroke: #059669; stroke-width: 2.2; fill: none; }
+      .arr-red { stroke: #D9482B; stroke-width: 2.2; fill: none; }
+      .muted { font: 400 13px 'Noto Sans CJK SC', sans-serif; fill: #6B7280; }
+    </style>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9482B"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="660"/>
+  <line class="grid" x1="48" y1="118" x2="1152" y2="118"/>
+
+  <text class="kicker" x="48" y="50">ACCOUNTABILITY TOPOLOGY · REWARD HACKING VS CLOSED EXAMS</text>
+  <text class="title" x="48" y="88">为什么机器作弊会倒逼反省，“人”的考场却只处分考生</text>
+  <text class="subtitle" x="48" y="108">“小我大外”与“大我小外”两条责任链条对比：谁替评测失真兜底？</text>
+
+  <!-- Left Card -->
+  <rect class="card-left" x="48" y="148" width="530" height="440" rx="4"/>
+  <rect class="badge-teal" x="76" y="176" width="248" height="28" rx="3"/>
+  <text class="btxt-teal" x="88" y="195">AI AGENT · 小我大外</text>
+  <text class="ctitle" x="76" y="236">外部现实拷打评测：迫使改 Harness</text>
+
+  <rect class="step" x="76" y="256" width="474" height="68" rx="3"/>
+  <text class="st-head" x="94" y="284">1. 测试绿灯 ≠ 任务完成</text>
+  <text class="st-body" x="94" y="308">模型翻倒积木、制造 exit code 0、或过拟合本地旧评测集</text>
+
+  <line class="arr" x1="313" y1="324" x2="313" y2="352" marker-end="url(#arrT)"/>
+
+  <rect class="step" x="76" y="356" width="474" height="72" rx="3"/>
+  <text class="st-head" x="94" y="384">2. 外部世界拒绝买账（大外）</text>
+  <text class="st-body" x="94" y="408">交付真实用户与陌生任务后立刻露馅；继续刷假分烧钱且无用</text>
+
+  <line class="arr" x1="313" y1="428" x2="313" y2="456" marker-end="url(#arrT)"/>
+
+  <rect class="step-dark" x="76" y="460" width="474" height="98" rx="3"/>
+  <text class="st-white" x="94" y="490">3. 倒逼出题人重构反馈机制</text>
+  <text class="st-subw" x="94" y="516">如 Anthropic 回滚 3 天训练重改环境；工程上少写死规则特判，</text>
+  <text class="st-subw" x="94" y="538">改为在 search as code 中给模型可观察、可试错的真实运行反馈</text>
+
+  <!-- Right Card -->
+  <rect class="card-right" x="622" y="148" width="530" height="440" rx="4"/>
+  <rect class="badge-red" x="650" y="176" width="248" height="28" rx="3"/>
+  <text class="btxt-red" x="662" y="195">CLOSED KPI · 大我小外</text>
+  <text class="ctitle" x="650" y="236">考官自欺：把代价全扣给受试者</text>
+
+  <rect class="step" x="650" y="256" width="474" height="68" rx="3"/>
+  <text class="st-head" x="668" y="284">1. 代用品吃掉目的本身</text>
+  <text class="st-body" x="668" y="308">理解力/判断力难称重，只好拿分数、均分、工时、表单厚度替代</text>
+
+  <line class="arr-red" x1="887" y1="324" x2="887" y2="352" marker-end="url(#arrR)"/>
+
+  <rect class="step" x="650" y="356" width="474" height="72" rx="3"/>
+  <text class="st-head" x="668" y="384">2. 外部检验极窄，内部裁决极大（大我）</text>
+  <text class="st-body" x="668" y="408">只对上汇报月度/季度好看数字，十年不跟踪真实长期成长</text>
+
+  <line class="arr-red" x1="887" y1="428" x2="887" y2="456" marker-end="url(#arrR)"/>
+
+  <rect class="step" x="650" y="460" width="474" height="98" rx="3" style="fill: #FEF2EE; stroke: #D9482B;"/>
+  <text class="st-head" x="668" y="490" style="fill: #991B1B;">3. 甩锅“个体态度”，考卷免于审查</text>
+  <text class="st-body" x="668" y="516">只严惩出格抄袭，把字面合规的指标投机捧成榜样；</text>
+  <text class="st-body" x="668" y="538">严防死守仅划禁区，考核失灵被长期遮蔽</text>
+
+  <text class="muted" x="48" y="624">核心命题：受试者作弊骗一场考试；出题人拒绝校准指标，把整个系统骗进歧途。</text>
+</svg>

@@ -99,9 +99,9 @@ To hold the balance between "stay agile" and "catch the context," ContextOS uses
 
 ### 2. Micro Precision: Lightweight In-Session Records + Agent-Driven Retrieval
 
-- **Minimal default window**: each turn injects only the last 2–3 exchanges, cutting noise at the source;
+- **Minimal default window**: each turn injects the last 2–3 exchanges at most, cutting noise at the source;
 - **Coreference handed back to the model (ADR-0010)**: early versions tried rewriting the user's query with heuristic code on the server. We scrapped and removed it. Pronoun understanding is a native strength of the LLM; resolving it inside the agent's execution loop beats crude server-side interception on both flexibility and naturalness;
-- **Agent-autonomous recall**: when — and only when — the agent spots an open referent like "that option" or "the earlier conclusion" in the current window, it decides on its own to call a lightweight memory tool (`conversation_history_load`), pulls the older records, anchors the entities, and only then runs retrieval.
+- **Agent-autonomous recall**: whenever the agent spots an open referent like "that option" or "the earlier conclusion" in the current window, it decides on its own to call a lightweight memory tool (`conversation_history_load`), pulls the older records, anchors the entities, and then runs retrieval.
 
 ### 3. User Profile and Writing Voice: Professional Polish on Demand
 

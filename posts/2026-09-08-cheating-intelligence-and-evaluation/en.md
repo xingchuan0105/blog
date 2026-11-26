@@ -7,6 +7,7 @@ lang: en
 tags: [English]
 channels:
   ghost: "https://blog.contextlm.top/en-cheating-intelligence-and-evaluation/"
+  substack: "https://xingchuan0105.substack.com/p/cheating-is-the-sole-measure-of-intelligence"
   x: "https://x.com/i/status/2108510928715309486"
 ---
 

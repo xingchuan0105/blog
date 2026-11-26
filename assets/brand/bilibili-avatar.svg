@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="智遥洞察-商业-AI B站头像">
+  <defs>
+    <radialGradient id="bg-vignette" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#1D2330" />
+      <stop offset="68%" stop-color="#131720" />
+      <stop offset="100%" stop-color="#0D1016" />
+    </radialGradient>
+
+    <linearGradient id="top-face" x1="25%" y1="15%" x2="75%" y2="85%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E6E1D5" />
+    </linearGradient>
+
+    <linearGradient id="left-face" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3374D1" />
+      <stop offset="100%" stop-color="#18478A" />
+    </linearGradient>
+
+    <linearGradient id="right-face" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252C3B" />
+      <stop offset="100%" stop-color="#161A24" />
+    </linearGradient>
+
+    <radialGradient id="pupil-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF5A36" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#FF5A36" stop-opacity="0" />
+    </radialGradient>
+
+    <clipPath id="safe-circle">
+      <circle cx="400" cy="400" r="364" />
+    </clipPath>
+
+    <clipPath id="cube-clip">
+      <polygon points="400,150 616.5,275 616.5,525 400,650 183.5,525 183.5,275" />
+    </clipPath>
+
+    <clipPath id="eye-clip">
+      <path d="M 154,400 Q 400,212 646,400 Q 400,588 154,400 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Full-bleed dark slate background (clean under Bilibili circular crop) -->
+  <rect width="800" height="800" fill="url(#bg-vignette)" />
+
+  <!-- Subtle ±30° isometric Swiss blueprint grid inside safe zone -->
+  <g clip-path="url(#safe-circle)" stroke="#F4F1EA" stroke-opacity="0.065" stroke-width="1.5">
+    <line x1="70" y1="590" x2="730" y2="210" />
+    <line x1="70" y1="460" x2="730" y2="80" />
+    <line x1="70" y1="720" x2="730" y2="340" />
+    <line x1="70" y1="210" x2="730" y2="590" />
+    <line x1="70" y1="80" x2="730" y2="460" />
+    <line x1="70" y1="340" x2="730" y2="720" />
+    <line x1="400" y1="36" x2="400" y2="764" />
+    <line x1="36" y1="400" x2="764" y2="400" />
+  </g>
+
+  <!-- Outer precision telemetry ring -->
+  <circle cx="400" cy="400" r="348" fill="none" stroke="#F4F1EA" stroke-opacity="0.2" stroke-width="2.5" />
+  <circle cx="400" cy="400" r="332" fill="none" stroke="#5B9BFF" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 18" />
+
+  <!-- Four cardinal precision ticks -->
+  <g stroke-linecap="square" stroke-width="4.5">
+    <line x1="400" y1="42" x2="400" y2="84" stroke="#FF5A36" />
+    <line x1="400" y1="716" x2="400" y2="758" stroke="#5B9BFF" />
+    <line x1="42" y1="400" x2="84" y2="400" stroke="#5B9BFF" />
+    <line x1="716" y1="400" x2="758" y2="400" stroke="#5B9BFF" />
+  </g>
+
+  <!-- Primary 2.5D Isometric Cube (3-face shading: Top brightest, Left cobalt medium, Right darkest) -->
+  <g>
+    <!-- Top face (+Z) -->
+    <polygon points="400,150 616.5,275 400,400 183.5,275" fill="url(#top-face)" />
+    <!-- Left-front face (-Y) -->
+    <polygon points="183.5,275 400,400 400,650 183.5,525" fill="url(#left-face)" />
+    <!-- Right-front face (+X) -->
+    <polygon points="400,400 616.5,275 616.5,525 400,650" fill="url(#right-face)" />
+
+    <!-- Subtle internal isometric blueprint seams -->
+    <g clip-path="url(#cube-clip)" fill="none" stroke="#111317" stroke-opacity="0.2" stroke-width="2">
+      <line x1="291.75" y1="212.5" x2="508.25" y2="337.5" />
+      <line x1="508.25" y1="212.5" x2="291.75" y2="337.5" />
+    </g>
+
+    <!-- Inner face divider ridges -->
+    <polyline points="183.5,275 400,400 616.5,275" fill="none" stroke="#111317" stroke-width="4" stroke-opacity="0.65" />
+    <line x1="400" y1="400" x2="400" y2="650" stroke="#111317" stroke-width="4" stroke-opacity="0.75" />
+
+    <!-- Crisp architectural outer perimeter -->
+    <polygon
+      points="400,150 616.5,275 616.5,525 400,650 183.5,525 183.5,275"
+      fill="none"
+      stroke="#F4F1EA"
+      stroke-opacity="0.9"
+      stroke-width="4.5"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- Insight Eye / Optical Lens Aperture carved cleanly across center -->
+  <g>
+    <path
+      d="M 140,400 Q 400,198 660,400 Q 400,602 140,400 Z"
+      fill="#111317"
+      stroke="#111317"
+      stroke-width="18"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 154,400 Q 400,212 646,400 Q 400,588 154,400 Z"
+      fill="#12161F"
+      stroke="#F4F1EA"
+      stroke-width="7.5"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- Cobalt reticle & Signal Red AI Core strictly inside eye cavity -->
+  <g clip-path="url(#eye-clip)">
+    <circle cx="400" cy="400" r="108" fill="url(#pupil-glow)" />
+    <circle cx="400" cy="400" r="78" fill="none" stroke="#5B9BFF" stroke-width="4.2" />
+    <circle cx="400" cy="400" r="62" fill="none" stroke="#5B9BFF" stroke-opacity="0.58" stroke-width="2.5" stroke-dasharray="12 9" />
+
+    <!-- Horizontal sightline axis inside lens -->
+    <line x1="200" y1="400" x2="298" y2="400" stroke="#5B9BFF" stroke-width="4" />
+    <line x1="502" y1="400" x2="600" y2="400" stroke="#5B9BFF" stroke-width="4" />
+
+    <!-- Isometric Signal Red AI Prism Pupil -->
+    <polygon points="400,348 446,400 400,452 354,400" fill="#FF5A36" stroke="#F4F1EA" stroke-width="3.5" stroke-linejoin="round" />
+    <polygon points="400,348 446,400 400,400" fill="#D9381E" />
+    <polygon points="400,400 446,400 400,452" fill="#B52B15" />
+    <circle cx="389" cy="387" r="7" fill="#F4F1EA" />
+  </g>
+
+  <!-- Subtle apex foresight indicator -->
+  <polygon points="400,110 411,130 389,130" fill="#FF5A36" />
+</svg>

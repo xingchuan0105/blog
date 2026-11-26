@@ -51,6 +51,8 @@
 | 2026-09-22 | 如何让 LLM 讲人话？从驱逐副词谈起，以及为什么语言就是智能 | `posts/2026-09-22-language-is-intelligence/` | 观点 | ✓ |
 | 2026-09-28 | 先是生产者，再是消费者，最后是“被安抚者”：AI 时代人的三次退场 | `posts/2026-09-28-the-pacified/` | 观点 | 草稿箱 |
 | 2026-10-12 | 2026 年诺贝尔经济学奖：为宏观稳定政策补上“微观基础” | `posts/2026-10-12-nobel-econ-2026/` | 观点 | 草稿箱 |
+| 2026-10-14 | 古典的殉道者，还是矩阵的合伙人？从凯奇拒签到黑客帝国分红，AI 时代的生存契约 | `posts/2026-10-14-ai-era-join-if-you-cant-beat-them/` | 观点 | 草稿箱 |
+| 2026-11-13 | 把员工的聊天记录喂给 AI，只是一场包装华丽的赛博算命 | `posts/2026-11-13-distill-coworkers-cyber-fortune-telling/` | 观点 | 草稿箱 |
 
 ## 仅公众号（Ghost 已下架的推广文，存档）
 
@@ -66,6 +68,20 @@
 
 *日期为抓取入库时间；原公众号发布时间见各篇 frontmatter `date`。
 
+## B站视频（智遥洞察-商业-AI）
+
+| 日期 | 标题 | 母稿目录 | B站链接 | 状态 |
+|---|---|---|---|---|
+| 2026-11-17 | 把员工的聊天记录喂给 AI，只是一场包装华丽的赛博算命 | `posts/2026-11-13-distill-coworkers-cyber-fortune-telling/` | [BV1whsg6FEF3](https://www.bilibili.com/video/BV1whsg6FEF3/) | 审核中 |
+
+## 跨平台分发（CSDN / 掘金 / Substack）
+
+| 日期 | 标题 | 母稿目录 | CSDN | 掘金 | Substack |
+|---|---|---|---|---|---|
+| 2026-11-17 | 把员工的聊天记录喂给 AI，只是一场包装华丽的赛博算命 | `posts/2026-11-13-distill-coworkers-cyber-fortune-telling/` | [170916642](https://blog.csdn.net/chelio0/article/details/170916642) | [7708701804201426995](https://juejin.cn/post/7708701804201426995) | [feeding-employees-chat-logs-to-ai](https://xingchuan0105.substack.com/p/feeding-employees-chat-logs-to-ai) |
+| 2026-11-18 | 重新调好小狼毫那天，我想到了“另一种 AGI” | `posts/2026-09-17-ai-custom-ime-another-agi/` | [170967362](https://blog.csdn.net/chelio0/article/details/170967362) | [7709095657454075930](https://juejin.cn/post/7709095657454075930) | [the-day-i-finished-configuring-rime](https://xingchuan0105.substack.com/p/the-day-i-finished-configuring-rime) |
+| 2026-11-18 | 作弊是衡量智力的唯一标准 | `posts/2026-09-08-cheating-intelligence-and-evaluation/` | [170967687](https://blog.csdn.net/chelio0/article/details/170967687) | [7709320849257938954](https://juejin.cn/post/7709320849257938954) | [cheating-is-the-sole-measure-of-intelligence](https://xingchuan0105.substack.com/p/cheating-is-the-sole-measure-of-intelligence) |
+
 ## 仅知乎（非文章类发布）
 
 | 日期 | 标题 | 目录 | 备注 |
@@ -79,3 +95,5 @@
 
 | 日期 | 标题 | 路径 | 状态 |
 |---|---|---|---|
+| 2026-11-13 | NotebookLM 公开分享与 Agent 接入限制：从 Gemini Notebook 选型到个人知识库实测 | `drafts/context-os-vs-notebooklm.md` | 草稿（待审发布） |
+| 2026-11-13 | Notion AI 还是独立知识库？从团队文档协作到免登录问答与 Agent 检索的选型边界 | `drafts/context-os-vs-notion-ai.md` | 草稿（待审发布） |

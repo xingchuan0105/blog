@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <defs>
+    <style>
+      .bg { fill: #FAF8F5; }
+      .grid { stroke: #E6E1D8; stroke-width: 1; }
+      .kicker { font: 700 13px 'Noto Sans Mono CJK SC', monospace; fill: #D9482B; letter-spacing: 2px; }
+      .title { font: 700 28px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .subtitle { font: 400 15px 'Noto Sans CJK SC', sans-serif; fill: #4B5563; }
+      .card { fill: #FFFFFF; stroke: #111827; stroke-width: 2; }
+      .card-accent { fill: #111827; }
+      .stage-num { font: 700 14px 'Noto Sans Mono CJK SC', monospace; fill: #D9482B; }
+      .stage-title { font: 700 20px 'Noto Sans CJK SC', sans-serif; fill: #111827; }
+      .box { fill: #F4F1EA; stroke: #D1CBC0; stroke-width: 1.5; }
+      .box-dark { fill: #111827; }
+      .mono { font: 600 14px 'Noto Sans Mono CJK SC', monospace; fill: #111827; }
+      .mono-white { font: 600 14px 'Noto Sans Mono CJK SC', monospace; fill: #FAF8F5; }
+      .desc { font: 400 14px 'Noto Sans CJK SC', sans-serif; fill: #374151; }
+      .desc-muted { font: 400 13px 'Noto Sans CJK SC', sans-serif; fill: #6B7280; }
+      .pill { fill: #FEF2EE; stroke: #D9482B; stroke-width: 1.5; }
+      .pill-txt { font: 700 13px 'Noto Sans CJK SC', sans-serif; fill: #B9381F; }
+      .arrow { stroke: #111827; stroke-width: 2.2; fill: none; }
+      .arrow-red { stroke: #D9482B; stroke-width: 2.2; fill: none; stroke-dasharray: 6 4; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9482B"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="660"/>
+  <line class="grid" x1="48" y1="118" x2="1152" y2="118"/>
+
+  <text class="kicker" x="48" y="50">LOCAL RIME / WEASEL 0.17 WORKFLOW · 35 MIN BY AI</text>
+  <text class="title" x="48" y="88">小狼毫三层个人词库自动化管线</text>
+  <text class="subtitle" x="48" y="108">基于 rime-ice + melt_eng：本地代码语料挖掘、在线学习沉淀与中英权重隔离</text>
+
+  <!-- Stage 1 -->
+  <rect class="card" x="48" y="148" width="340" height="430" rx="4"/>
+  <text class="stage-num" x="72" y="182">STAGE 01</text>
+  <text class="stage-title" x="72" y="212">静态仓库语料挖掘</text>
+  <line class="grid" x1="72" y1="230" x2="364" y2="230"/>
+
+  <rect class="box" x="72" y="250" width="292" height="64" rx="3"/>
+  <text class="mono" x="88" y="276">git ls-files (context-osv6)</text>
+  <text class="desc" x="88" y="298">遍历代码与文档：变量、函数、标识符</text>
+
+  <line class="arrow" x1="218" y1="314" x2="218" y2="342" marker-end="url(#arr)"/>
+
+  <rect class="box" x="72" y="346" width="292" height="78" rx="3"/>
+  <text class="mono" x="88" y="372">mine_en_words.py</text>
+  <text class="desc" x="88" y="394">拆词统计词频 · 与官方英文词库求差集</text>
+  <text class="desc-muted" x="88" y="414">按频次切分为 5 档权重</text>
+
+  <line class="arrow" x1="218" y1="424" x2="218" y2="452" marker-end="url(#arr)"/>
+
+  <rect class="box-dark" x="72" y="456" width="292" height="96" rx="3"/>
+  <text class="mono-white" x="88" y="484">en_custom.dict.yaml</text>
+  <text x="88" y="508" style="font: 700 16px 'Noto Sans CJK SC', sans-serif; fill: #FBBF24;">1,818 个专属高频技术词</text>
+  <text x="88" y="534" style="font: 500 13px 'Noto Sans Mono CJK SC', monospace; fill: #D1D5DB;">avrag · axum · milvus · mineru · pnpm</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line class="arrow" x1="388" y1="360" x2="426" y2="360" marker-end="url(#arr)"/>
+
+  <!-- Stage 2 -->
+  <rect class="card" x="430" y="148" width="340" height="430" rx="4"/>
+  <text class="stage-num" x="454" y="182">STAGE 02</text>
+  <text class="stage-title" x="454" y="212">Lua 在线增量学习</text>
+  <line class="grid" x1="454" y1="230" x2="746" y2="230"/>
+
+  <rect class="box" x="454" y="250" width="292" height="64" rx="3"/>
+  <text class="mono" x="470" y="276">Rime Commit Event</text>
+  <text class="desc" x="470" y="298">监听输入法上屏事件，不联网不上传</text>
+
+  <line class="arrow" x1="600" y1="314" x2="600" y2="342" marker-end="url(#arr)"/>
+
+  <rect class="box" x="454" y="346" width="292" height="78" rx="3"/>
+  <text class="mono" x="470" y="372">en_learn.lua</text>
+  <text class="desc" x="470" y="394">静默记录真实输入的新英文词条</text>
+  <text class="desc-muted" x="470" y="414">纯本地日志留痕</text>
+
+  <line class="arrow" x1="600" y1="424" x2="600" y2="452" marker-end="url(#arr)"/>
+
+  <rect class="box" x="454" y="456" width="292" height="96" rx="3"/>
+  <text class="mono" x="470" y="484">merge_en_learn.py</text>
+  <text class="desc" x="470" y="508">定期批处理合并进个人词库并重编译</text>
+  <rect class="pill" x="470" y="518" width="242" height="24" rx="3"/>
+  <text class="pill-txt" x="480" y="535">触发阈值：输入 &gt; 2 次自动入库</text>
+
+  <!-- Feedback loop arrow 2 -> 1 -->
+  <path class="arrow-red" d="M 454 504 L 408 504 L 408 504 L 368 504" marker-end="url(#arrRed)"/>
+
+  <!-- Arrow 2 -> 3 -->
+  <line class="arrow" x1="770" y1="360" x2="808" y2="360" marker-end="url(#arr)"/>
+
+  <!-- Stage 3 -->
+  <rect class="card" x="812" y="148" width="340" height="430" rx="4"/>
+  <text class="stage-num" x="836" y="182">STAGE 03</text>
+  <text class="stage-title" x="836" y="212">权重隔离与边界控制</text>
+  <line class="grid" x1="836" y1="230" x2="1128" y2="230"/>
+
+  <rect class="box" x="836" y="250" width="292" height="92" rx="3"/>
+  <text class="mono" x="852" y="276">中英双引擎权重隔离</text>
+  <text class="desc" x="852" y="302">雾凇拼音权重：1.2   |   melt_eng：1.1</text>
+  <text class="desc-muted" x="852" y="326">防止英文候选喧宾夺主挤占常用汉字</text>
+
+  <rect class="box" x="836" y="358" width="292" height="84" rx="3"/>
+  <text class="mono" x="852" y="384">关闭英文自动调频</text>
+  <text class="desc" x="852" y="408">遵守 melt_eng 官方约定，维持候选</text>
+  <text class="desc" x="852" y="428">位次可预期，不被偶发误敲带偏</text>
+
+  <rect class="box-dark" x="836" y="458" width="292" height="94" rx="3"/>
+  <text class="mono-white" x="852" y="486">自定义短语强锁首位</text>
+  <text x="852" y="512" style="font: 500 14px 'Noto Sans CJK SC', sans-serif; fill: #E5E7EB;">纠偏规则：Amazon 不再联想到“阿妈粽”</text>
+  <text x="852" y="536" style="font: 600 13px 'Noto Sans Mono CJK SC', monospace; fill: #34D399;">0 广告 · 0 云端回传 · 本地数字主权</text>
+
+  <text class="desc-muted" x="48" y="624">源码证据链：mine_en_words.py · en_learn.lua · merge_en_learn.py · en_custom.dict.yaml（1,818 词）</text>
+</svg>

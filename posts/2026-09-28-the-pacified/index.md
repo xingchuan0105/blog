@@ -2,10 +2,10 @@
 title: "先是生产者，再是消费者，最后是“被安抚者”：AI 时代人的三次退场"
 date: 2026-09-28
 slug: the-pacified
-status: draft
+status: published
 tags: [观点]
 channels:
-  ghost: ""
+  ghost: "https://blog.contextlm.top/the-pacified/"
   wechat: pending
   zhihu: true
 ---

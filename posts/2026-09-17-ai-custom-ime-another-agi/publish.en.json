@@ -1,0 +1,10 @@
+{
+  "input": "/home/chuan/blog/posts/2026-09-17-ai-custom-ime-another-agi/en.md",
+  "title": "The Day I Finished Configuring Rime, I Saw \"Another Kind of AGI\"",
+  "slug": "en-another-agi",
+  "author": "Xing Chuan",
+  "excerpt": "I let AI configure Rime around my own corpus in 35 minutes. The chore exposed two larger facts: the moat of free software is draining, and human speech is being cast in the model's mold.",
+  "cover": "/home/chuan/blog/posts/2026-09-17-ai-custom-ime-another-agi/images/00-cover-16x9.jpg",
+  "blog_url": "https://blog.contextlm.top/en-another-agi/",
+  "tags": ["English"]
+}
